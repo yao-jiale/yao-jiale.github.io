@@ -1,18 +1,20 @@
 import type { NextConfig } from "next";
 
+// 只有在 CI 里设置 STATIC_EXPORT=1 时才做静态导出。
+// 本地 npm run dev / npm run build 仍然是普通 Next.js 项目，API 路由照常可用。
+const isStaticExport = process.env.STATIC_EXPORT === '1';
+
 const nextConfig: NextConfig = {
-  // 🚨 核心修改 1：关掉纯静态导出，让 Vercel 帮你把 API 跑起来！
-  // output: 'export',
+  ...(isStaticExport ? { output: 'export' as const } : {}),
 
-  // 🚨 核心修改 2：Vercel 不需要强制加斜杠，关掉它能避免很多 API 路径匹配错误
-  // trailingSlash: true,
+  // GitHub Pages 用目录形式访问 /posts/xxx/，开启尾斜杠避免 404
+  trailingSlash: true,
 
-  // 下面这些可以保留
   images: {
     unoptimized: true,
   },
   typescript: {
-    ignoreBuildErrors: true, // 忽略 TS 错误，方便快速部署
+    ignoreBuildErrors: true,
   },
 };
 

@@ -25,8 +25,8 @@ export default function Comments() {
       owner: siteConfig.gitalkConfig.owner,
       admin: siteConfig.gitalkConfig.admin,
 
-      // 👇 指向我们自己的同源 API，彻底告别跨域和第三方拦截！
-      proxy: '/api/github',
+      // 静态站点没有 /api/github 代理；如需评论，请填写你自己的 CORS 代理地址
+      // proxy: '/api/github',
 
       id: (pathname.replace(/\/$/, '') || '/').substring(0, 49),
       distractionFreeMode: false,

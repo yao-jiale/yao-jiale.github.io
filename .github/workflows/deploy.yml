@@ -1,0 +1,61 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # 静态导出不支持 route handler，构建前剔除服务端接口
+      - name: Drop server-only API routes
+        run: rm -rf app/api
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        env:
+          STATIC_EXPORT: '1'
+          NEXT_PUBLIC_STATIC_EXPORT: '1'
+        run: npm run build
+
+      # public/CNAME 指向原作者域名，不能出现在 Pages 产物里
+      - name: Strip CNAME and disable Jekyll
+        run: |
+          rm -f out/CNAME
+          touch out/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

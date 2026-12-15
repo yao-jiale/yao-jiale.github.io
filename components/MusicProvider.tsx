@@ -81,6 +81,12 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
+    // 静态站点（GitHub Pages 构建）没有 /api/music，跳过在线歌单拉取，避免无效请求
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === '1') {
+      setCurrentLyric('静态站点：在线音乐已关闭');
+      setIsLoading(false);
+      return;
+    }
     let isMounted = true;
     const fetchMusicData = async () => {
       try {

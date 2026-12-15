@@ -1,0 +1,17 @@
+XHBlogs — Next.js 毛玻璃个人博客模板
+Copyright (c) XingHuiSama
+Upstream: https://github.com/heiehiehi/XinghuisamaBlogs
+
+本项目基于原作者 XHBlogs 模板改造，遵循 CC BY-NC 4.0
+（Creative Commons Attribution-NonCommercial 4.0 International，署名—非商业性使用 4.0 国际）许可协议。
+
+许可证全文：https://creativecommons.org/licenses/by-nc/4.0/legalcode
+中文摘要：https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans
+
+你可以自由地复制、修改、分发本项目，但必须遵守以下两条：
+
+1. 署名：保留原作者署名、本许可说明以及指向上游仓库的链接；
+2. 非商业：不得将本项目或其衍生作品用于商业目的。
+
+素材说明：博客宠物（大肥鱼）动画素材来源与许可见
+public/pets/xhblogs-big-fish/ATTRIBUTION.txt，该文件的署名要求独立于本许可，必须一并保留。

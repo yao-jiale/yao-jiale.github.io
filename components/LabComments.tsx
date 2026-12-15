@@ -27,7 +27,8 @@ export default function LabComments({ pageId }: { pageId?: string }) {
       repo: siteConfig.gitalkConfig.repo,
       owner: siteConfig.gitalkConfig.owner,
       admin: siteConfig.gitalkConfig.admin,
-      proxy: '/api/github',
+      // 静态站点没有 /api/github 代理；如需评论，请填写你自己的 CORS 代理地址
+      // proxy: '/api/github',
       id: finalId, // 这里的 ID 决定了留言板对应 GitHub 的哪个 Issue
       distractionFreeMode: false,
     });
