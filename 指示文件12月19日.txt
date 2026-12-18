@@ -467,7 +467,7 @@
 14.1 文章 posts/*.md
 位置：posts/2222.md、posts/first.md、posts/long-test-article.md
 frontmatter 字段：title（dot）、date（2026-05-27 07:00:xx）、description、cover、tags、mood。
-- 2222.md：title "dot"，cover 69c1e38b346cb，tags d1/d5；正文小标题“初音未来与宝可梦联动介绍”，描述初音未来与宝可梦的跨界联动企划（歌声与冒险、联动曲目/插图/舞台）。
+- 2222.md：title "dot"，cover 69c1e38b346cb，tags d1/d5；正文小标题“Python 的定义”，介绍 Python 语言的定义、历史与用途。
 - first.md：title "dot"，cover 69c1e38b346cb，tags d1/d2/d5；正文小标题“影之诗FLAME 动画介绍”，介绍川口敬一郎执导、ZEXCS 制作的系列第二季电视动画（天龙光翔、天青学园、七影篇/方舟篇、全50集、2024首播）。
 - long-test-article.md：title "dot"，date 2026-05-27 07:00:00，tags d1/d2/d3，cover 69c1e38b4c370；正文仅“## 宝可梦地平线”与一段简介（300 字内）；TOC 自动只生成“宝可梦地平线”这一条。旧第一章/收益/测试用文章已删，正文无超链接（唯一 http 是 cover 图片 URL）。
 同步：改任一 md 的 title/date/description/cover/tags → 首页轮播 + 归档 + 搜索 + 文章详情 + 灵境药瓶/舰船记录 + 关于页数据 全同步。
@@ -678,5 +678,5 @@ frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、descript
 - 音乐 cloudMusicIds / MusicProvider → 首页播放器、侧栏 NOW PLAYING、浮动播放器（music 空页不受影响）。
 
 ================================================================
-文件结束。（日志：2026年12月19日 初始版；2026年12月19日 更新：舰船组件改名 QianconghaoModel、清理旧拼音标签、2222 文章改为初音未来与宝可梦联动介绍、first 文章改为影之诗FLAME 动画介绍（修正主角为天龙光翔、社团撤销危机设定）；下次改完把顶部日期改成当天）
+文件结束。（日志：2026年12月19日 初始版；2026年12月19日 更新：舰船组件改名 QianconghaoModel、清理旧拼音标签、2222 文章改为「Python 的定义」、first 文章改为影之诗FLAME 动画介绍；下次改完把顶部日期改成当天）
 ================================================================
