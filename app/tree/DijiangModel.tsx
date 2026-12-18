@@ -10,6 +10,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, Html } from '@react-three/drei';
 
 import { siteConfig } from '../../siteConfig';
+import ColorDate from '../../components/ColorDate';
 
 import { albums } from '../../data/albums';
 import { friendsData } from '../../data/friends';
@@ -149,15 +150,15 @@ const StackedTacticalHUD = ({ records, color, categoryName, isImageStyle, router
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent transition-colors duration-500" />
                     <div className="absolute right-0 top-0 bottom-0 w-1 opacity-80" style={{ backgroundColor: color }} />
                     <div className="relative z-10 p-4 h-full flex flex-col justify-end">
-                      <span className="text-[10px] text-amber-500 font-mono drop-shadow-md mb-1">{formatDisplayDate(r.date)}</span>
+                      <span className="text-[10px] text-amber-500 drop-shadow-md mb-1"><ColorDate date={r.date} /></span>
                       <h4 className="text-sm font-bold text-white drop-shadow-lg line-clamp-2 leading-snug">{r.title}</h4>
                     </div>
                   </div>
                 ) : (
                   <div key={r.id} onClick={() => handleItemClick(r)} className="relative w-full shrink-0 p-4 bg-[#222] border-l-2 hover:bg-[#2a2a2a] cursor-pointer shadow-md transition-colors text-left flex flex-col gap-2 rounded-xl" style={{ borderColor: color }}>
-                    <div className="text-[10px] text-slate-400 font-mono">
+                    <div className="text-[10px] text-slate-400">
                       {r.type === 'message' && r.author ? `ID: ${r.author} // ` : ''}
-                      {formatDisplayDate(r.date)}
+                      <ColorDate date={r.date} />
                     </div>
                     <div className="text-xs font-bold text-slate-200 leading-relaxed whitespace-pre-wrap line-clamp-3">
                       {(r.type === 'moment' || r.type === 'message') ? (r.content || r.title) : r.title}
@@ -181,15 +182,15 @@ const StackedTacticalHUD = ({ records, color, categoryName, isImageStyle, router
                       <img src={r.image} className="absolute inset-0 w-full h-full object-cover blur-[2px] opacity-50" alt="" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent" />
                       <div className="relative z-10 p-4 h-full flex flex-col justify-end text-left">
-                         <div className="text-[10px] text-amber-500 font-mono drop-shadow-md mb-1">{formatDisplayDate(r.date)}</div>
+                         <div className="text-[10px] text-amber-500 drop-shadow-md mb-1"><ColorDate date={r.date} /></div>
                          <div className="text-sm font-bold text-white line-clamp-2 drop-shadow-lg leading-snug">{r.title}</div>
                       </div>
                     </>
                   ) : (
                     <>
-                       <div className="text-[10px] text-slate-400 font-mono text-right mb-1">
+                       <div className="text-[10px] text-slate-400 text-right mb-1">
                           {r.type === 'message' && r.author ? `ID: ${r.author} // ` : ''}
-                          {formatDisplayDate(r.date)}
+                          <ColorDate date={r.date} />
                        </div>
                        <div className="text-xs font-bold text-slate-200 line-clamp-2 text-right leading-relaxed">
                          {(r.type === 'moment' || r.type === 'message') ? (r.content || r.title) : r.title}

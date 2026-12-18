@@ -104,7 +104,7 @@ export default function CreativeWorkshopClient({ posts = [], chatters = [], mome
                 onClick={() => setCurrentMode('model')}
                 className={`relative px-6 py-2.5 rounded-full text-sm font-bold transition-all z-10 flex items-center gap-2 ${currentMode === 'model' ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'}`}
               >
-                <Rocket size={16} /> 帝江号舰船
+                <Rocket size={16} /> 浅葱号舰船
               </button>
 
               {/* 🌟 第三选项干员休息处暂时隐藏 */}

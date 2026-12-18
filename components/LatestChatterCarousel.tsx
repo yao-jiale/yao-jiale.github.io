@@ -4,6 +4,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
+import ColorDate from './ColorDate';
 
 export default function LatestChatterCarousel({ chatters }: { chatters: any[] }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -52,8 +53,8 @@ export default function LatestChatterCarousel({ chatters }: { chatters: any[] })
             Records
           </span>
           {currentChatter.formattedDate && (
-            <span className="text-[11px] font-mono text-slate-300 drop-shadow-md">
-              {currentChatter.formattedDate}
+            <span className="text-[11px] text-slate-300 drop-shadow-md">
+              <ColorDate date={currentChatter.date} />
             </span>
           )}
         </div>

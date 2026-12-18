@@ -3,6 +3,7 @@ import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { siteConfig } from '../../siteConfig';
+import ColorDate from '../../components/ColorDate';
 
 type Chatter = {
   slug: string;
@@ -116,7 +117,7 @@ export default function ChatterBoard({ chatters }: { chatters: Chatter[] }) {
                 <div className="p-3 md:p-7">
                   <div className="flex items-center justify-between mb-2 md:mb-4">
                     <div className="text-[8px] md:text-[10px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-wider md:tracking-[0.2em] bg-indigo-500/5 dark:bg-indigo-400/10 px-1.5 py-0.5 md:px-3 md:py-1 rounded-md md:rounded-lg border border-indigo-500/10">
-                      {chatter.date}
+                      <ColorDate date={chatter.date} />
                     </div>
                     {/* 心情展示 - 无封面版 */}
                     {!chatter.cover && chatter.mood && (

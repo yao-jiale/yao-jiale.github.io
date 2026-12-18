@@ -15,6 +15,8 @@ import { siteConfig } from '../../../siteConfig';
 import ClientSocials from '../../../components/ClientSocials';
 import SidebarLyric from '../../../components/SidebarLyric';
 import BackButton from '../../../components/BackButton';
+import ColorDate from '../../../components/ColorDate';
+import TodayCalendar from '../../../components/TodayCalendar';
 
 function formatDateCN(dateString: string) {
   if (!dateString) return '';
@@ -124,7 +126,7 @@ export default async function ChatterDetail({ params }: { params: Promise<{ slug
   const chatterData = await getChatterData(resolvedParams.slug);
   const recentChatters = getRecentChatters(resolvedParams.slug);
 
-  const dateObj = new Date(chatterData.date || '2026-03-24');
+  const dateObj = new Date(); // 今天（动态）
   const yearStr = dateObj.getFullYear();
   const monthNum = dateObj.getMonth() + 1;
   const dayNum = dateObj.getDate();
@@ -159,7 +161,7 @@ export default async function ChatterDetail({ params }: { params: Promise<{ slug
                 <div className="flex flex-wrap items-center gap-2 md:gap-3">
                   <div className="flex items-center gap-1.5 md:gap-2 text-indigo-700 dark:text-indigo-400 font-bold bg-indigo-500/5 dark:bg-indigo-400/10 px-3 md:px-4 py-1.5 md:py-2 rounded-2xl text-xs md:text-sm border border-indigo-500/10">
                     <svg className="w-3 h-3 md:w-4 md:h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                    {formatDateCN(chatterData.date)}
+                    <ColorDate date={chatterData.date} />
                   </div>
 
                   {chatterData.mood && (
@@ -306,26 +308,7 @@ export default async function ChatterDetail({ params }: { params: Promise<{ slug
 
             <SidebarLyric />
 
-            <div className="bg-white/60 dark:bg-slate-800/50 backdrop-blur-xl rounded-3xl p-6 border border-white/40 dark:border-white/10 shadow-xl">
-              <div className="flex justify-between items-center mb-6">
-                <h3 className="text-lg font-black text-slate-800 dark:text-white tracking-wider">{yearStr}年{monthNum}月</h3>
-              </div>
-              <div className="grid grid-cols-7 gap-1 mb-4 text-center">
-                {weekDays.map(day => <div key={day} className="text-[10px] font-black text-slate-400 uppercase">{day}</div>)}
-              </div>
-              <div className="grid grid-cols-7 gap-y-3 gap-x-1 text-center">
-                {calendarDays.map((day, index) => (
-                  <div key={index} className="flex justify-center items-center">
-                    {day ? (
-                      <div className={`w-8 h-8 flex items-center justify-center rounded-xl text-xs font-black transition-all duration-300
-                        ${day === dayNum ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/40 scale-110' : 'text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-slate-700'}`}>
-                        {day}
-                      </div>
-                    ) : <div className="w-8 h-8"></div>}
-                  </div>
-                ))}
-              </div>
-            </div>
+            <TodayCalendar />
 
             <div className="bg-white/60 dark:bg-slate-800/50 backdrop-blur-xl rounded-3xl p-6 border border-white/40 dark:border-white/10 shadow-xl">
               <h3 className="font-black text-slate-900 dark:text-white mb-4 border-l-4 border-indigo-500 pl-2 text-xs tracking-widest uppercase">Recent Records</h3>
@@ -333,7 +316,7 @@ export default async function ChatterDetail({ params }: { params: Promise<{ slug
                 {recentChatters.map(p => (
                   <Link key={p.slug} href={`/chatter/${p.slug}`} className="group block">
                     <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-2">{p.title}</h4>
-                    <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1 font-bold uppercase">{formatDateCN(p.date)}</p>
+                    <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1 font-bold uppercase"><ColorDate date={p.date} /></p>
                   </Link>
                 ))}
               </div>
