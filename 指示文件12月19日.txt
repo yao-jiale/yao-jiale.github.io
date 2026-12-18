@@ -1,0 +1,682 @@
+================================================================
+姚嘉樂の博客 · 前端静态页说明书（指示文件）
+================================================================
+文件日期：2026年12月19日（每次改完请把这里改成新的日期，作为日志）
+站点目录：D:\简单桌面\XinghuisamaBlogs-main\XHBlogs
+线上地址：https://yao-jiale.github.io
+仓库：https://github.com/yao-jiale/yao-jiale.github.io.git（main 分支）
+站点性质：Next.js 仿制 / 静态导出到 GitHub Pages 的个人博客
+
+【怎么用这个文件】
+1. 想改哪段文字/图片/链接，直接找到对应页面章节，在条目后面写“改成：xxx”即可。
+2. 每个条目都写了它所在的文件路径和位置（组件名/选择器/关键词），AI 可据此定位。
+3. 文字、图片、弹幕、图标标签、超链接、组件分门别类；文末有“同步影响”和“功能实现方法”。
+4. 备注说明：本文件中的图片内容描述依据“页面位置 + URL + 相册注释 + 图片尺寸”整理；
+   本机模型当前无法直接接收图片视觉内容，若你看到的实际画面与描述有差异，请以“位置/URL/用途”为准并直接在条目后改说明。
+
+================================================================
+第一部分：加载页（SplashScreen）
+================================================================
+出现时机：首次进入站点（或会话里没有 hasSeenSplash 标记时）显示约 2.2 秒后自动退场。
+组件文件：components/SplashScreen.tsx
+| 文字/图标 | 当前内容 | 位置 |
+| 圆形头像图 | /avatar-placeholder.svg（淡蓝占位图） | SplashScreen.tsx 的 <img src="/avatar-placeholder.svg"> |
+| 大字名字 | YaoJiaLe | {siteConfig.authorName}（来自 siteConfig.ts） |
+| 小字副标 | INITIALIZING SYSTEM | SplashScreen.tsx 的 <p>（故意保留原拼写） |
+| 进度条 | 一条从 0% 动画到 100% 的蓝色横条 | SplashScreen.tsx 的 motion.div 进度条 |
+超链接：无。
+图片：见第三部分图片总表的 avatar-placeholder.svg。
+同步影响：authorName 改 siteConfig.ts 会同时改首页名片、文章/杂谈侧栏、关于页、加载页。
+
+================================================================
+第二部分：首页（/）
+================================================================
+页面文件：app/page.tsx（数据读取与组装）+ 下列组件。
+整体布局顺序：导航栏 → 搜索框 → 名片 + 云播放器 → 歌词条 → 文章轮播 + 照片墙海报 + 说说轮播 + 主题切换 → 每日选刊（当前配置关闭）→ 底部数据面板。
+----------------------------------------------------------------
+2.1 搜索框（SearchBar）
+组件：components/SearchBar.tsx
+| 占位文字 | 搜寻标题、描述或标签... | placeholder |
+| 无结果文字 | 数据海中未发现关于 "{搜索词}" 的踪迹 | 结果区底部 |
+| 结果行 | 文章标题、描述、日期（灰色年月日） | 下拉结果列表 |
+超链接：点击结果 → /posts/{slug}。
+同步：搜索结果取自 posts/*.md 的 title / description / tags / date。
+----------------------------------------------------------------
+2.2 个人名片（ProfileCard）
+组件：components/ProfileCard.tsx
+| 名字 | YaoJiaLe | siteConfig.authorName |
+| 简介 | dot | siteConfig.bio |
+| 统计标签 | 文章 / 杂谈 / 照片（数字自动统计） | StatItem 的 label |
+| 社交按钮 | GitHub / Google / Email / QQ 四个图标按钮 | SocialBtn |
+| 悬停提示（title） | GitHub：https://github.com/yao-jiale；Email：3235015692@qq.com；QQ：3235015692；Google 无提示且不可点 | SocialBtn 的 title={tip} |
+| 整卡点击 | 跳转到 /about | onClick => router.push('/about') |
+超链接：GitHub 图标 → https://github.com/yao-jiale（新标签页打开，target=_blank）；Email / QQ / Google 无 href，只有悬停提示。
+图片：siteConfig.avatarUrl = /avatar.jpg（头像，方形圆角）。
+同步：头像、名字、简介、社交账号都来自 siteConfig.ts；文章/杂谈/照片数量来自 posts、chatters、data/albums.ts。
+----------------------------------------------------------------
+2.3 云播放器（CloudPlayer）与歌词条（LyricBar）
+组件：components/CloudPlayer.tsx、components/LyricBar.tsx、components/MusicProvider.tsx
+| 标签 | Cloud Music | CloudPlayer.tsx 内 span |
+| 无歌占位 | No Music Available | CloudPlayer.tsx 顶部判断（云端无歌单时显示） |
+| 歌曲名/歌手/歌词 | 动态来自 MusicProvider（歌单接口 /api/music；静态站通常显示占位） | currentSong.title / artist / currentLyric |
+| 控制按钮 | 上一曲 / 播放暂停 / 下一曲（纯图标） | CloudPlayer.tsx 三个 button |
+| 歌词条文字 | 逐字打出的歌词（无歌词时为空） | LyricBar.tsx displayedLyric |
+| 整卡点击 | 跳转 /music | CloudPlayer.tsx 外层 onClick |
+超链接：播放器整卡 → /music。
+图片：歌曲封面 currentSong.cover（默认兜底用 https://bu.dusays.com/2026/03/24/69c24230a5ff8.jpg，见图片总表）。
+同步：无歌单时首页显示 No Music Available；音乐页本体是空白页（见第七部分）。
+----------------------------------------------------------------
+2.4 最新文章轮播（LatestPostsCarousel）
+组件：components/LatestPostsCarousel.tsx
+| 显示内容 | 当前文章标题（dot）、日期（灰色年月日） | currentPost.title / <ColorDate date={currentPost.date}/> |
+| 分页小圆点 | 5 秒自动切换；圆点可点 | 底部圆点列表 |
+| 整卡点击 | 跳转 /posts/{slug} | Link href |
+| 日期图标 | 小时钟图标 ri-time-line | 日期胶囊左侧 |
+超链接：整卡 → /posts/{slug}；底部圆点切页。
+图片：当前文章 cover（来自 posts/*.md 的 cover，缺省用 defaultPostCover）。
+同步：文章标题/日期/封面来自 posts/*.md；排序按 date 倒序取前 5；轮播卡片也出现在归档页。
+----------------------------------------------------------------
+2.5 照片墙大海报
+位置：app/page.tsx 中 <Link href="/photowall"> 块
+| 标题 | latestAlbum.title（data/albums.ts 第一相册的 title，现为 dot） | h3 |
+| 描述 | latestAlbum.description（现为 dot） | p |
+| 整块点击 | 跳转 /photowall | Link href |
+图片：latestAlbum.cover = https://bu.dusays.com/2026/03/24/69c24230a4efe.jpg（albums.ts 第一相册 cover）。
+同步：改动 data/albums.ts 第一相册的 title/description/cover，这里同步变。
+----------------------------------------------------------------
+2.6 最新杂谈轮播（LatestChatterCarousel）
+组件：components/LatestChatterCarousel.tsx
+| 显示内容 | 杂谈标题（dot）、日期（灰色年月日） | currentChatter.title / <ColorDate/> |
+| 跳转按钮 | 小箭头图标（aria-label="跳转"） | 底部 |
+| 整卡点击 | 跳转 /chatter/{slug} | Link href |
+图片：当前杂谈 cover（chatters/*.md 的 cover，缺省用站内默认图）。
+同步：来源 chatters/*.md，按 date 倒序取前 5。
+----------------------------------------------------------------
+2.7 主题切换块（ThemeToggleBlock）
+组件：components/ThemeToggleBlock.tsx
+| 大标题 | 夜间模式 / 日间模式 | h3（按 isDark 切换） |
+| 副标题 | 流萤飞舞的深空 / 落樱漫舞的清晨 | p |
+| 图标 | 🌸（日）/ ✨（夜） | 中央圆形图标 |
+交互：点击整个卡片切换主题，写入 localStorage；状态存 ThemeProvider。
+超链接：无。图片：无（纯 CSS 渐变）。
+同步：切换后全站颜色/模糊背景/文字色跟随变化。
+----------------------------------------------------------------
+2.8 每日选刊（DailyBriefing）
+组件：components/DailyBriefing.tsx；配置文件 data/briefingConfig.json（display.enabled=false，首页当前不显示此模块）。
+| 标题 | 每日选刊 | briefingConfig.json display.title |
+| 副标题 | 为兴趣留一点时间 | display.subtitle |
+| 其他文案 | 本期来信 / 往期来信 / 翻阅日期 / 往期查看 / 只看收藏 / 关注方向 / 保存关注 / 查看原文 等 | DailyBriefing.tsx 各按钮与标签 |
+| 封面图 | 默认 /images/briefing-default.svg；可被 data/dailyBriefingCovers.json 覆盖 | briefingCover |
+| 内部条目 | 来自 data/dailyBriefing.json 等，当前为空；显示占位“暂无可用选刊” | headline / notice |
+超链接：“查看原文”指向数据里的 selected.url（当前无数据）；轮播/switching按钮为站点内交互。
+开启方法：把 data/briefingConfig.json 的 display.enabled 改为 true。
+----------------------------------------------------------------
+2.9 底部数据面板（SiteDashboard）
+组件：components/SiteDashboard.tsx
+| 左侧时钟 | HH:MM:SS（实时） | timeStr |
+| 状态文字 | 系统已稳定运行：{N}天 {N}小时 | 状态行 |
+| 技术栈徽章 | Next.js 15 / React 19 / Tailwind 4 | siteConfig.footerBadges |
+| 备案信息 | 已删除，不再显示 | — |
+超链接：无。
+同步：运行天数从 siteConfig.buildDate 算起（现为 2026-03-23T00:00:00）；徽章文字来自 siteConfig.footerBadges。
+
+================================================================
+第三部分：导航栏（全站共用）与移动端菜单
+================================================================
+组件：components/Navbar.tsx
+桌面端顶栏（hidden md:block）：
+| 左侧站点名 | 姚嘉樂 + の + 博客 | siteConfig.navTitle / navSuffix / navAfter |
+| 右侧导航项 | 首页、项目、归档、照片墙、音乐、灵境、说说、杂谈、关于 | navLinks 数组的 name / href |
+| 当前页样式 | 当前项文字变紫 + 小圆点脉冲 | isActive |
+手机端：右侧拖拽小把手（三点）→ 打开圆形转盘菜单；转盘自动排除「灵境」项，只显示其余 8 项；中间红色 ✕ 按钮关闭。
+图标标签：把手为三条小白线；关闭为 ✕；转盘中间按钮文字为各导航名。
+超链接：/、/projects、/timeline、/photowall、/music、/tree、/moments、/chatter、/about。
+修改位置：navLinks 数组（app/Navbar.tsx 内）；站点名三段在 siteConfig.ts。
+同步：桌面/手机导航项共享同一数组；改 href 或 name 两端同步（灵境只在手机端隐藏）。
+
+================================================================
+第四部分：项目页（/projects）
+================================================================
+页面文件：app/projects/page.tsx；展示组件：app/projects/ProjectsBoard.tsx；数据：data/projects.ts
+| 页头标题 | dot | ProjectsBoard.tsx <h1> |
+| 页头描述 | dot | ProjectsBoard.tsx <p> |
+| 搜索占位 | 搜索项目名称、描述或技术栈... | input placeholder |
+| 项目名称 | dot（第 1 个项目） | data/projects.ts 的 name |
+| 项目描述 | dot | data/projects.ts 的 description |
+| 项目图标 emoji | 🚀 | data/projects.ts 的 icon |
+| 技术栈标签 | Gromacs、RMSF | data/projects.ts 的 tags |
+| 空结果文字 | 云端尚未建立代号为 [{搜索词}] 的档案... | 底部占位 |
+| 项目卡片右侧图标 | GitHub 图标（灰→黑悬停） | svg |
+超链接：整张项目卡片 → project.githubUrl = https://github.com/heiehiehi/Computational_Chemistry_Tool（新标签页打开）。可以把 data/projects.ts 的 githubUrl 改成你的项目链接。
+图片：本项目页无图片（只有 emoji 与图标）。若换图标，改 data/projects.ts 的 icon。
+同步：projects 数据也参与灵境徽章统计与部分统计逻辑；改 data/projects.ts 会影响项目页与徽章数量。
+
+================================================================
+第五部分：归档与探索页（/timeline）
+================================================================
+页面文件：app/timeline/page.tsx；展示组件：components/TimelineClient.tsx、components/TimelineNode.tsx
+| 大标题 | 归档与探索 | TimelineClient.tsx <h1> |
+| 副标题 | 总计 {N} 篇研究记录 | Sparkles 后 <p> |
+| 搜索占位 | 搜寻被封存的知识... | input placeholder |
+| 搜索无结果 | 赛博空间里找不到这个印记 🌌 | 下拉底部 |
+| 标签筛选首项 | 全部档案 | 按钮 |
+| 标签项 | 各篇文章 tags 自动汇总（#d1...#d5 等）并显示数量 | tags 按钮 |
+| 视图切换按钮 | 中枢链路 / 矩阵网格 | 桌面端两个按钮 |
+| 无描述占位 | 暂时没有描述喵... | 卡片描述 |
+| 排序/月份/火箭 | 无文字（图标） | — |
+| 页标签 title | "归档与探索 | " + siteConfig.title | app/timeline/page.tsx metadata |
+超链接：每张卡片 → /posts/{slug}；搜索下拉项 → /posts/{slug}；标签为筛选交互。
+图片：每篇文章 cover（来自 posts/*.md cover，未写用 defaultPostCover）。
+同步：全部来自 posts/*.md 的 title / description / tags / date / cover；改文章标签会改这里的筛选按钮与每篇的 # 标签。
+
+================================================================
+第六部分：照片墙页（/photowall）
+================================================================
+页面文件：app/photowall/page.tsx；展示组件：app/photowall/PhotoWallClient.tsx；数据：data/albums.ts
+| 页头标题 | dot | PhotoWallClient.tsx <h1> |
+| 页头副标题 | dot | 页头 <p> |
+| 搜索占位 | 搜索相册名或照片描述... | input placeholder |
+| 搜索结果标题 | 匹配的单张照片 ({N}) / 相关相册 ({N}) | 两个 h3 |
+| 相册卡角标 | {N} 张照片 | 卡片右下 |
+| 相册标题/描述 | dot / dot（data/albums.ts 两相册） | album.title / description |
+| 相册日期 | 2025年5月 | album.date（灰色） |
+| 返回按钮 | 返回画廊 | 内层顶部按钮 |
+| 相册统计 | 共 {N} 瞬间 | 内层统计行 |
+| 空搜索结果 | 在泰拉大陆的任何角落都没找到相关的记忆... | 结果区 |
+超链接：照片墙首页相册卡 → 进入相册（站内状态切换，无 URL 变化）；原图无外链。
+图片：两本相册 cover 与 5 张照片，见图片总表。
+同步：data/albums.ts 同步影响首页照片墙大海报（第一相册）、照片数量统计（灵境照片徽章、ProfileCard 照片数）。
+照片说明（caption）当前值：
+- terra-journey：照片1“原来的人”、照片2“星空漫游”。
+- history-tour：照片1“古都夕阳”、照片2“青石板小路”、照片3“飞檐翘角”（与 terra 封面同图复用）。
+
+================================================================
+第七部分：音乐页（/music）
+================================================================
+页面文件：app/music/page.tsx；组件：app/music/MusicClient.tsx
+当前状态：整页只有 Navbar + PageTransition + 空白容器，无歌曲列表、无唱片、无“唤醒音频引擎中”“请检查播放列表或网络连接”等文字。
+| 保留文字 | 无（空页面） | MusicClient.tsx |
+超链接：无。
+图片：无。
+备注：首页 CloudPlayer、文章/杂谈侧栏 SidebarLyric、全站浮动播放器 FloaterPlayer 仍会显示歌曲信息；若歌单为空则显示 No Music Available 或不显示。歌单来自 siteConfig.cloudMusicIds（["1809646618","3361076230","1859390262"]）与 /api/music（静态站会跳过并显示占位）。
+
+================================================================
+第八部分：灵境页（/tree）
+================================================================
+页面文件：app/tree/page.tsx；主壳：app/tree/CreativeWorkshopClient.tsx；两个子模块：AlchemyLab.tsx（记忆炼金室）、DijiangModel.tsx（浅葱号舰船）
+----------------------------------------------------------------
+8.0 灵境公共页头
+| 大标题 | 灵境（左侧树形图标） | CreativeWorkshopClient.tsx <h1> |
+| 副标题 | 从神秘的记忆试管到深邃的星际巨舰，在这里封存所有的灵感与奇迹 | <p> |
+| 切换按钮 1 | 记忆炼金室（烧瓶图标） | 按钮 |
+| 切换按钮 2 | 浅葱号舰船（火箭图标，原“帝江号舰船”已改） | 按钮 |
+| 隐藏项 | 第三选项“干员休息处”已注释隐藏 | — |
+超链接：无外部链接；两按钮为站内视图切换。
+同步：页面数据来源 posts、chatters、moments；改任一内容文件的标题/日期/封面会同步影响药瓶、舰船记录与归档。
+----------------------------------------------------------------
+8.1 记忆炼金室（AlchemyLab）· 档案板与徽章墙
+组件：app/tree/AlchemyLab.tsx
+| 加载文字 | 加载魔力网络中... | mounted 前占位 |
+| 等级 | Lv.50（已固定最高级） | 圆形等级徽章 |
+| 称号 | 炼金术士档案（旁有 Award 奖章图标） | 档案板标题 |
+| 英文副标 | ALCHEMY RANK（原拼写） | 小字 |
+| 经验条 | Experience / {remainingExp} / {expNeededForNextLevel} | 进度条上下 |
+| 今日结算 | 今日研习；今日冥想 (打卡)；已完成 / 未完成；今日获取明细；今日暂无研习记录 | 右侧面板 |
+| 今日明细项 | 深度文章 / 杂谈随笔 / 瞬间思绪 / 首发冥想 | 悬浮明细（+经验值） |
+| 徽章墙标题 | 荣誉陈列室 | Shield 图标标题 |
+| 全图鉴按钮 | 展开全图鉴 | Grid 图标按钮 |
+| 空徽章文字 | 徽章墙空空如也，快去研习魔法吧！ | 占位 |
+| 全图鉴标题 | 炼金徽章全图鉴 | Modal h2 |
+| 全图鉴分组 1 | 资质等级徽章 (满级 Lv.50) | 行标题 |
+| 全图鉴分组 2 | 深度文章徽章 (满破 500篇) | 行标题 |
+| 全图鉴分组 3 | 杂谈随笔徽章 (满破 500篇) | 行标题 |
+| 全图鉴分组 4 | 瞬间思绪徽章 (满破 800条) | 行标题 |
+| 全图鉴分组 5 | 光影回忆徽章 (满破 100张) | 行标题 |
+| 全图鉴分组 6 | 羁绊结弦徽章 (满破 50人) | 行标题 |
+| 等级徽章名（10个阶段） | 见习术士 / 初级刻印 / 魔药调配员 / 矩阵构筑师 / 中级大师 / 星曜魔导 / 贤者之证 / 深空领航 / 深渊守望 / 真理造物主 | levelBadges 配置 |
+| 文章徽章名 | 初学乍练 / 渐入佳境 / 百篇达成 / 笔耕不辍 / 二百硕果 / 文如泉涌 / 三百大观 / 著作等身 / 言为心声 / 真理之卷 | postBadges |
+| 杂谈徽章名 | 初学乍练 / 渐入佳境 / 百篇达成 / 笔耕不辍 / 二百硕果 / 文如泉涌 / 三百大观 / 著作等身 / 言为心声 / 真理之卷 | chatterBadges（同文章组） |
+| 思绪徽章名 | 初次碎念 / 活跃思维 / 百念连结 / 二百瞬息 / 三百回眸 / 四百心语 / 五百流光 / 六百繁星 / 七百幻梦 / 八百真理 | momentBadges |
+| 照片徽章名 | 光影初现 / 时光捕手 / 森罗万象 | photoBadges |
+| 友链徽章名 | 初结羁绊 / 高朋满座 / 知己遍天下 | friendBadges |
+| 统计小标签 | 深度文章 / 杂谈随笔 / 瞬间思绪 / 祈愿留言 | 数据仪表盘 |
+| 月份标题 | {YYYY} 卷{壹..拾贰} | 月份切换 |
+| 月份按钮 | 左右箭头（纯图标，无文字） | 翻月按钮 |
+| 徽章悬停 tooltip | 徽章标题 + “(未解锁)” + “条件: …” | HexBadge 内的悬浮框 |
+| 药瓶悬停 tooltip | 药瓶对应条目的 title / content / description / 类型 | LiquidFlask 的 MagicTooltip |
+| 药瓶留言标签 | — 📗 瞬间思绪 — / — 访客留言 — | MagicTooltip 内部（按类型显示） |
+| 贴纸 tooltip | 贴纸文字（来自 wish 数据）、作者、类型 wish | StickyNote 的 MagicTooltip |
+超链接：点击药瓶 → post 跳 /posts/{slug}；chatter 跳 /chatter/{slug}；moment 跳 /moments；留言当前无数据（已删除评论区，清空）。
+图片：无实拍图；药瓶为纯 CSS/SVG 图形；徽章为矢量图标。
+----------------------------------------------------------------
+8.2 浅葱号舰船（DijiangModel）· 舰船页
+组件：app/tree/DijiangModel.tsx
+| 加载文字 | CONNECTING TO PRTS...（已注释掉的旧加载文字） | mounted 前占位 |
+| 舰船编号 | END-01 | 左上角大标题 |
+| 舰船英文信息 | CLASS: INTERSTELLAR CRUISER；AFFILIATION: ENDFIELD INDUSTRIES | 编号下方小字（原拼写保留） |
+| 左侧按钮标题 | SYSTEM OVERRIDE | 按钮组上方 |
+| 分类按钮 1 | PRTS_DB / 情报卷宗 | 按钮（FileText 图标） |
+| 分类按钮 2 | LOGS / 终端通讯 | 按钮（消息图标） |
+| 分类按钮 3 | BEACON / 观测信标 | 按钮（灯泡图标） |
+| 分类按钮 4 | RECEPTION / 访客申请 | 按钮（盾图标） |
+| 系统提示 | [ SYSTEM ALERT ] 该区域暂无数据归档 | 分类按钮上方红色小条（3秒消失） |
+| 数据汇总标题 | DATA SUMMARY | 右侧面板 |
+| 汇总项 | INTEL / LOGS / BEACON / MSG（各带数量） | 右侧面板行 |
+| 月份标题 | RECORD.Y{两位年}M{月} | 底部中间 |
+| 月份小标 | TIMELINE | 月份标题下 |
+| 全图鉴标题 | 权限认证 (AUTH LEVEL) 等 6 组 | Modal 分组行 |
+| 全图鉴分组 | 权限认证 (AUTH LEVEL) / 情报卷宗 (INTEL FILES) / 终端通讯 (TERMINAL LOGS) / 观测信标 (OBSERVATION BEACONS) / 视觉勘测 (VISUAL RECON) / 协同协议 (COMM PROTOCOLS) | 各行（保留原拼写） |
+| 等级徽章名 | 预备干员 / 正式干员 / 精英干员 / 资深干员 / 高级资深 / 战术指挥 / 协议主管 / 终末枢纽 / 塔卫二领航 / 罗德岛之眼 | levelBadges |
+| 文章徽章名 | 浅层勘测 / 战术总结 / 机密档案 / 源石解析 / 协议核心 / 灾兽洞察 / 遗迹启示 / 终末真理 / 塔卫二全书 / 普瑞赛斯之忆 | postBadges |
+| 杂谈徽章名 | 同层级名称 | chatterBadges |
+| 思绪徽章名 | 初设信标 / 节点点亮 / 百区网格 / 探地雷达 / 广域侦察 / 全息地貌 / 天灾预警 / 裂境监视 / 苍穹之眼 / 绝对坐标 | momentBadges |
+| 照片徽章名 | 镜头校准 / 战地纪实 / 泰拉全景 | photoBadges |
+| 友链徽章名 | 临时干员 / 战术分队 / 跨界同盟 | friendBadges |
+| 档板称号 | 罗德岛之眼（Lv.50） / 干员档案板标题 | Operator 档案板 |
+| 档板今日项 | 今日研习 / 今日冥想 (打卡) / 情报卷宗 / 终端通讯 / 观测信标 / 系统初次同步 | 档案板右侧与明细 |
+| 3D 加载文字 | Establishing Link... | Canvas Suspense 占位 |
+| 3D 模型 | 金色点云全息舰船（来自 /spaceship.bin） | HologramShip / Canvas |
+| 悬停层叠卡片 | 记录标题/内容/日期/图片（来自文章/杂谈/说说） | 点击分类后左侧卡片流 |
+超链接：分类按钮切换左侧卡片流；卡片点击可跳 /posts/{slug} 或 /chatter/{slug}（回退到原页；访客申请无数据）。
+图片：记录卡使用对应文章的 cover / 说说的 images（见图片总表）；舰船本身是 /spaceship.bin 粒子模型。
+同步：与 AlchemyLab 共享同一份 posts/chatters/moments 数据；改内容文件，两页的记录与徽章统计同步变化。
+
+================================================================
+第九部分：说说页（/moments）
+================================================================
+页面文件：app/moments/page.tsx；展示组件：app/moments/MomentList.tsx
+| 大标题 | 生活动态 | MomentList.tsx <h1> |
+| 副标题 | “ 在代码之外捕捉瞬间的温度 ” | Sparkles 后 <p> |
+| 搜索占位 | 搜寻被遗忘的记忆... | input placeholder |
+| 排序按钮 | 最新 / 最早 | 两个按钮 |
+| 日期 | 2026年5月27日（灰色年月日） | <ColorDate date={moment.date}/>（紧跟 Clock 图标） |
+| 作者名 | YaoJiaLe | app/moments/page.tsx 传入的 authorName（siteConfig.authorName） |
+| 定位标签 | 湖北省武汉市 | moment.location（MapPin 图标） |
+| 正文 | 现为 dot | 各说说的正文（moments/*.md 的 content） |
+| 图片计数/全屏 | {i} / {N} | 点开图片全屏层（无文字时只看计数） |
+| 空状态 | 朋友圈空空如也 / 还没有记录下任何生活碎片呢。 | 无说说时 |
+| 搜索无结果 | 没找到相关记忆 / 尝试精简你的搜索词，或者换个心情再次出发。 | 搜索无结果时 |
+| 页标签 title | "说说 | " + siteConfig.title | app/moments/page.tsx metadata |
+| 页标签 description | 生活动态与瞬间记录 | metadata |
+超链接：无外链；图片点击展开全屏层；说说卡片无跳转。
+图片：moments/*.md 的 images 数组共 13 张（见图片总表）；首图/九宫格在每条说说卡片中。
+同步：删改 moments/*.md 会同步改变说说页、灵境药瓶、浅葱号舰船记录与徽章统计。
+
+================================================================
+第十部分：杂谈（/chatter 与 /chatter/{slug}）
+================================================================
+10.1 杂谈列表页（/chatter）
+页面文件：app/chatter/page.tsx；展示组件：app/chatter/ChatterBoard.tsx
+| 大标题 | dot | siteConfig.chatterTitle（缺省“源石研究笔记”） |
+| 副标题 | dot | siteConfig.chatterDescription（缺省“日常碎片与灵感记录”，外面带 “ ” 引号） |
+| 搜索占位 | 搜寻被遗忘的思绪... | input placeholder |
+| 标签首项 | 全部 | 筛选按钮 |
+| 标签项 | # d1 / # d2 / # d3 ...（自动汇总） | 按钮 |
+| 卡片日期 | 2026年5月27日（灰色） | <ColorDate date={chatter.date}/> |
+| 心情徽章 | ✨ 思考（有 mood 时显示） | 卡片右上 |
+| 卡片标题/正文 | dot / dot | chatter.title / content 摘要 |
+| 页标签 title | "杂谈 | " + siteConfig.title | app/chatter/page.tsx metadata |
+| 页标签 description | 日常碎片与灵感记录 | metadata |
+| 无内容未单独给文案（筛选结果为空时列表为空） | — | — |
+超链接：每张卡片 → /chatter/{slug}。
+图片：每篇杂谈 cover（chatters/*.md 的 cover）。
+同步：chatterTitle/chatterDescription 改 siteConfig.ts；标签与日期来自 chatters/*.md。
+----------------------------------------------------------------
+10.2 杂谈详情页（/chatter/{slug}）
+页面文件：app/chatter/[slug]/page.tsx
+| 正文标题 | dot | chatterData.title |
+| 日期徽章 | 2026年5月27日（灰色，灰蓝图标） | 头部 <ColorDate/> |
+| 心情徽章 | ✨ 心情：思考（有 mood 时显示） | 头部 |
+| 标签 | # d1 # d2 # d3（来自 md tags） | 头部标签 |
+| 正文 | dot（Markdown 渲染） | 正文区 |
+| 侧栏名片 | 头像、YaoJiaLe、dot、四个社交图标 | 与首页 ProfileCard 同源（siteConfig） |
+| 侧栏 NOW PLAYING | NOW PLAYING（歌词/歌名动态） | SidebarLyric.tsx |
+| 侧栏日历标题 | {今年}年{今月}月，动态今天 | TodayCalendar.tsx 的 ColorDate 标题 |
+| 侧栏星期行 | 一 二 三 四 五 六 日 | TodayCalendar.tsx |
+| 侧栏日历数字 | 1~31，今日高亮蓝底白字，其余灰色 | TodayCalendar.tsx |
+| 侧栏近期标题 | Recent Records | 侧栏卡片 h3 |
+| 侧栏近期日期 | 2026年5月27日（灰色） | <ColorDate date={p.date}/> |
+| 无 TOC（杂谈页不生成目录） | — | — |
+超链接：侧栏社交图标同首页（GitHub 跳 https://github.com/yao-jiale，其余仅悬停）；近期杂谈 → /chatter/{slug}；侧栏无评论区（已删）。
+图片：chatter cover；侧栏歌词封面（歌曲 cover）；头像 /avatar.jpg。
+同步：md 的 title/date/tags/mood/cover 改这里全部同步；日历 TodayCalendar 仅杂谈详情侧栏使用。
+
+================================================================
+第十一部分：关于页（/about）
+================================================================
+页面文件：app/about/page.tsx；正文源：app/about/about.md；展示组件：components/AboutClient.tsx
+| 顶部大图 | cover（about.md 的 cover = https://bu.dusays.com/2026/03/24/69c23dc278c78.jpg） | AboutClient 顶部 img |
+| 头像 | /avatar.jpg（大圆头像） | AboutClient 头像 img |
+| 大标题 | 关于我 | AboutClient <h1> |
+| 正文 | dot（about.md 正文，只保留 dot） | contentHtml |
+| 删掉的内容 | 英文自我介绍、研究动态 tab、评论区 | 已删（不再存在） |
+| 加载占位 | 正在载入档案... | app/about/page.tsx <Suspense fallback> |
+超链接：正文无链接（只有 dot）；社交条目不在本页（关于页不含图标？注：关于页正文区无 ClientSocials，图标在首页/详情侧栏）。
+图片：about cover、/avatar.jpg。
+同步：改 app/about/about.md 的 cover/正文即可；about page 另读取 posts/chatters/moments 供旧活动列表但当前 AboutClient 不展示活动列表。
+
+================================================================
+第十二部分：全站背景、模糊层、弹幕与浮动组件（全站共用）
+================================================================
+12.1 背景轮播（BackgroundSlider）
+组件：components/BackgroundSlider.tsx；配置：siteConfig.ts 的 bgImages / bgGroups / activeBgGroup
+| 图片列表 | 默认分组 3 张（见图片总表 69c1e38b4c370 / 69c26fe4acdb5 / 69c26fe4d9486） | bgGroups[0].images |
+| 切换间隔 | 每 10 秒轮换一次 | setInterval 10000 |
+| 当前分组 | 默认 | activeBgGroup: "default" |
+| 渐变备用 | useGradient: false（关闭纯色渐变，启用图片） | siteConfig.useGradient |
+| 渐变颜色（若开） | #a18cd1 / #fbc2eb / #a1c4fd / #c2e9fb | themeColors |
+超链接：无。
+模糊部分：layout.tsx 在背景图上叠了多层模糊遮罩与光晕：
+- 半透明白/深色层（bg-white/30 dark:bg-slate-900/40 backdrop-blur-md）
+- 渐变流动层（themeColors，15秒流动动画）
+- 左上浅色光晕、右下蓝紫光晕（blur-[100px] 大圆）
+- 桌面端粒子特效 BackgroundEffects
+- 卡片大部分使用 backdrop-blur-md / backdrop-blur-xl（毛玻璃模糊）
+修改建议：换背景改 siteConfig.bgGroups[0].images（同步改 bgImages 以保持一致），换光晕颜色改 themeColors 或 layout.tsx 的对应 class。
+----------------------------------------------------------------
+12.2 弹幕文字（DanmakuBackground）
+组件：components/DanmakuBackground.tsx；文字配置：siteConfig.ts 的 danmakuList
+桌面端固定条带（top-28 高 30vh），随机取 15 条从右向左飘，字号大、白色半透明（约 10%-30%）。手机端隐藏。
+| 序号 | 弹幕文字 | 位置 |
+| 1 | 在干嘛呢？ | danmakuList[0] |
+| 2 | 有笨蛋嘛？ | danmakuList[1] |
+| 3 | 前方高能反应！ | danmakuList[2] |
+| 4 | GROMACS 跑起来了吗？ | danmakuList[3] |
+| 5 | MD 模拟什么时候才能出图啊 | danmakuList[4] |
+| 6 | Graph Neural Networks 炼丹中... | danmakuList[5] |
+| 7 | BUG 修复进度 99% | danmakuList[6] |
+| 8 | 今天背单词了吗？ | danmakuList[7] |
+| 9 | Tailwind CSS 拯救前端 | danmakuList[8] |
+| 10 | 写算法中 | danmakuList[9] |
+| 11 | 睡大觉中 | danmakuList[10] |
+| 12 | 到底在干嘛？ | danmakuList[11] |
+超链接：无。
+备注：每屏随机重复抽取，改数组即可增删文字；随机 15 条显示由 DanmakuBackground.tsx 的 count=15 控制。
+----------------------------------------------------------------
+12.3 浮动播放器（FloatingPlayer）
+组件：components/FloatingPlayer.tsx
+| 显示位置 | 右下角（首页时隐身，其它页面显示） | isHidden = pathname === '/' |
+| 显示文字 | 当前歌名、当前歌词（动态） | currentSong.title / currentLyric |
+| 按钮 | 播放/暂停（图标）、下一曲（图标） | 两个 button |
+| 无文字占位 | 无（无歌时不渲染） | — |
+超链接：无。图片：旋转歌曲封面 currentSong.cover。
+----------------------------------------------------------------
+12.4 工具箱（GlobalToolbox）
+组件：components/GlobalToolbox.tsx
+| 注册工具 | 计算器（🧮 图标，名称“计算器”） | TOOL_REGISTRY |
+| 预留工具 | 番茄钟（已注释，不显示） | 注释行 |
+| 空状态文字 | 点击上方模块<br/>激活工具 | 面板空态 |
+| 按钮 | 左下角悬浮圆钮（四宫格图标 / 打开后变 +） | — |
+| 计算器按钮 | C ( ) / 7 8 9 * 4 5 6 - 1 2 3 + 0 . = | CalculatorTool.tsx calcButtons |
+超链接：无。图片：无（纯 SVG/CSS）。
+----------------------------------------------------------------
+12.5 移动端返回按钮
+组件：components/MobileBackButton.tsx
+| 可见文字 | 无（只有返回图标） | — |
+| 悬停 title | 返回上一页 | title="返回上一页"（手机端右下靠上悬浮球） |
+交互：点击后退到上一页。
+----------------------------------------------------------------
+12.6 点击粒子与装饰粒子（桌面端）
+组件：components/ClickEffect.tsx、BackgroundEffects.tsx、Fireflies.tsx（仅在 layout 引用了前两者；Fireflies 未挂载）
+文字：无。交互：鼠标点击时迸发粒子；背景有萤火/粒子光点。
+----------------------------------------------------------------
+12.7 页面弹幕（PageTransition）
+组件：components/PageTransition.tsx
+文字：无；只做进入页面从下方 20px 淡入的弹性动画（0.8s）。所有页面主容器都套了它。
+----------------------------------------------------------------
+12.8 主题提供器（ThemeProvider）
+组件：components/ThemeProvider.tsx
+默认深色（流萤飞舞）；把偏好存 localStorage；控制 html 的 .dark 类。全站文字/背景/卡片明暗随它切换。
+文字：无（文字在 ThemeToggleBlock）。
+
+================================================================
+第十三部分：全站设置中心（siteConfig.ts，修改会多处同步）
+================================================================
+文件：siteConfig.ts（站点根目录）
+| 字段 | 当前值 | 影响位置 |
+| title | 姚嘉樂の博客 | 浏览器页签、metadata、各页 title 后缀 |
+| faviconUrl | /avatar.jpg | 浏览器页签图标 |
+| authorName | YaoJiaLe | 加载页、名片、详情侧栏、关于页、说说作者 |
+| bio | dot | 名片简介、详情侧栏简介、metadata description |
+| navTitle / navSuffix / navAfter | 姚嘉樂 / の / 博客 | 导航栏左侧站名（三段） |
+| avatarUrl | /avatar.jpg | 首页名片、文章/杂谈/关于头像 |
+| useGradient | false | 是否使用纯色流动渐变代替背景图 |
+| themeColors | #a18cd1 / #fbc2eb / #a1c4fd / #c2e9fb | 流动渐变与背景光晕配色 |
+| bgImages | 3 张 bu.dusays.com 图 | 旧版背景列表（与 bgGroups 保持一致） |
+| bgGroups / activeBgGroup | 默认组 3 张 / default | 背景轮播分组 |
+| defaultPostCover | 69c1e38b346cb.jpg | Markdown 未写 cover 时的文章默认封面 |
+| photoWallImage | 69c1e38b4c370.jpg | 旧版首页照片墙预览图（当前首页用 albums[0].cover） |
+| cloudMusicIds | ["1809646618","3361076230","1859390262"] | 首页/侧栏播放器拉取歌单（静态站多为占位） |
+| social.github | https://github.com/yao-jiale | GitHub 图标 href + 悬停提示 |
+| social.google | ""（空） | Google 图标（不可点，无提示） |
+| social.email | 3235015692@qq.com | 邮箱图标悬停提示 |
+| social.qq | 3235015692 | QQ 图标悬停提示 |
+| counts.photos | 128（手写值，当前未直接使用，实际按相册自动统计） | — |
+| chatterTitle | dot | 杂谈列表大标题 |
+| chatterDescription | dot | 杂谈列表副标题 |
+| danmakuList | 12 条弹幕文字（见 12.2） | 全站弹幕 |
+| buildDate | 2026-03-23T00:00:00 | 底部数据面板“系统已稳定运行”的起点 |
+| footerBadges | Next.js 15 / React 19 / Tailwind 4 | 底部技术徽章文字与图标 |
+| enableLevelSystem | true | 灵境等级系统开关（当前等级固定 Lv.50） |
+已删除字段：gitalkConfig、icpConfig、geminiConfig、friendLinkApplyFormat（评论与备案、友链相关已清）。
+同步：修改 title/authorName/bio/avatar/social 会影响多个页面；修改内容前可先改这里。
+
+================================================================
+第十四部分：内容源文件清单（Markdown 内容）
+================================================================
+14.1 文章 posts/*.md
+位置：posts/2222.md、posts/first.md、posts/long-test-article.md
+frontmatter 字段：title（dot）、date（2026-05-27 07:00:xx）、description、cover、tags、mood。
+- 2222.md：title "dot"，description "记录一下基础的模拟设置过程"，cover 69c1e38b346cb，tags d1/d5；正文小标题“终于建好博客了！”+ 一段分子动力学文字。
+- first.md：title "dot"，description 同上，cover 69c1e38b346cb，tags d1/d2/d5；正文同 2222。
+- long-test-article.md：title "dot"，date 2026-05-27 07:00:00，tags d1/d2/d3，cover 69c1e38b4c370；正文仅“## 宝可梦地平线”与一段简介（300 字内）；TOC 自动只生成“宝可梦地平线”这一条。旧第一章/收益/测试用文章已删，正文无超链接（唯一 http 是 cover 图片 URL）。
+同步：改任一 md 的 title/date/description/cover/tags → 首页轮播 + 归档 + 搜索 + 文章详情 + 灵境药瓶/舰船记录 + 关于页数据 全同步。
+14.2 杂谈 chatters/*.md
+位置：chatters/2026-03-25-originium-research.md
+frontmatter：title dot、date 2026-05-27 07:00:00、tags d1/d2/d3、mood 思考、cover 69c1e38b4c370、description ''；正文 dot。
+同步：杂谈列表卡片、详情页、首页轮播、归档/边说边数据、灵境。
+14.3 说说 moments/*.md
+位置：moments/moment-1777128883968.md、moment-1777171461214.md、moment-1777182725435.md
+frontmatter：id、date 2026-05-27 07:00:00、location 湖北省武汉市、images 数组（第一个 10 张，第二个 0 张，第三个 3 张）；正文 dot。
+同步：说说页、灵境药瓶、浅葱号舰船“观测信标”记录。
+14.4 关于 app/about/about.md
+frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、description ''；正文 dot。
+同步：关于页封面/正文。
+14.5 其他数据
+- data/projects.ts：项目列表（见第四部分）。
+- data/albums.ts：相册与照片（见第六部分与图片总表）。
+- data/friends.ts：保留但不再有友链页面；仅参与灵境“羁绊结弦”徽章统计（当前友链页已删）。
+- data/petSelection.json：已无猫宠物挂载，可忽略。
+- data/briefingConfig.json / dailyBriefing*.json：每日选刊，当前 display.enabled=false 且无数据。
+
+================================================================
+第十五部分：图片总表（每个 30~50 字介绍）
+================================================================
+说明：按页面位置/相册标题/尺寸整理；换图时把下面 URL 或文件替换为你的图片即可。
+【本地图片 public/】
+1) /avatar.jpg（784 KB，用户上传头像）
+位置：首页名片、文章/杂谈/关于侧栏头像、关于大头像、favicon。
+介绍：博主个人头像图，方形裁切后用于名片、文章侧栏、关于页与浏览器页签图标，可换成本人头像。（约44字）
+2) /avatar-placeholder.svg（400×400 淡蓝渐变圆）
+位置：加载页 SplashScreen.tsx 头像占位。
+介绍：淡蓝色渐变圆形占位头像，带浅色高光，出现在加载页圆形头像圈内，可替换为正式头像图。（约42字）
+3) /images/briefing-default.svg（1600×600 深蓝紫渐变）
+位置：DailyBriefing 每日选刊默认封面（当前模块关闭）。
+介绍：深蓝紫渐变横版默认封面，带两个半透明高光圆，用作每日选刊卡片的备选封面，现不显示。（约41字）
+4) /siamese-cat.png（248 KB，原站遗留猫图）
+位置：当前未被任何页面引用（旧宠物已删）。
+介绍：原站遗留的猫咪形 PNG 素材图，现页里不显示，可删除或换成自己的装饰图备选用。（约38字）
+5) /spaceship.bin（692 KB 二进制点云，非普通图）
+位置：灵境浅葱号舰船 3D 模型粒子数据（DijiangModel 的 fetch）。
+介绍：星舰点云二进制文件，为浅葱号舰船 3D 全息模型提供粒子造型数据，改动需重新生成点云。（约42字）
+6) /file.svg、/globe.svg、/next.svg、/vercel.svg、/window.svg
+位置：图标/装饰素材（多数在旧版或未直接挂载）。
+介绍：一组灰/黑矢量图标素材（文件、地球、Next.js 字标、Vercel 三角、窗口），用于图标与装饰占位，可忽略或替换。（约46字）
+【远程图片 bu.dusays.com】
+7) 69c1e38b346cb.jpg（2275×1279 横版）
+位置：siteConfig.defaultPostCover；posts/2222.md、first.md 的 cover。
+介绍：文章默认封面图，横版宽幅，用于两篇 dot 文章以及未写 cover 的全部文章卡片和数组封面。（约41字）
+8) 69c1e38b4c370.jpg（2275×1279 横版）
+位置：背景轮播默认组第 1 张；siteConfig.photoWallImage；long-test-article、chatters 的 cover；data/friends.ts。
+介绍：全站背景轮播第一张横版壁纸，同时用作宝可梦文章封面、杂谈封面与旧照片墙预览图。（约39字）
+9) 69c26fe4acdb5.jpg（1792×1008 横版）
+位置：背景轮播默认组第 2 张。
+介绍：全站背景轮播第二张横版壁纸，在毛玻璃遮罩下逐帧淡入淡出，可换成自己的壁纸照片。（约40字）
+10) 69c26fe4d9486.jpg（1500×844 横版）
+位置：背景轮播默认组第 3 张。
+介绍：全站背景轮播第三张横版壁纸，与前两张每 10 秒循环轮换，作全站最底层氛围背景。（约38字）
+11) 69c23dc278c78.jpg（1200×1637 竖版）
+位置：app/about/about.md 的 cover；about/page.tsx 兜底封面。
+介绍：关于页顶部的竖版大封面，放在“关于我”标题上方并带深色渐变遮罩，可换成个人横竖图。（约41字）
+12) 69c24230a4efe.jpg（2275×1279 横版）
+位置：data/albums.ts 相册 history-tour 的 cover；首页照片墙大海报（第一相册）。
+介绍：照片墙相册封面兼首页照片墙海报，横版图，用于进入照片墙前的预览卡与大标题背景。（约40字）
+13) 69c24230a5ff8.jpg（1200×1637 竖版，相册标注“古都夕阳”）
+位置：albums.ts history-tour 照片 1；MusicProvider 歌曲封面兜底。
+介绍：相册 history-tour 的竖幅照片，相册标注“古都夕阳”，也作音乐无封面时的兜底封面图。（约40字）
+14) 69c24230d661d.jpg（953×1433 竖版，标注“青石板小路”）
+位置：albums.ts history-tour 照片 2。
+介绍：相册 history-tour 的竖幅照片，标注“青石板小路”，适合展现古巷石板路题材，可按需替换。（约40字）
+15) 69c24230de927.jpg（1000×1613 竖版，标注“星空漫游”）
+位置：albums.ts terra-journey 的 cover 与照片 2；也作 history 照片 3（标注“飞檐翘角”）引用。
+介绍：相册 terra-journey 的竖版主图，标注“星空漫游”，同时被 history 相册作为“飞檐翘角”图复用。（约45字）
+16) 69cb69bb530d8.jpg（1280×1913 竖版，标注“原来的人”）
+位置：albums.ts terra-journey 照片 1。
+介绍：相册 terra-journey 的竖幅人像类照片，标注“原来的人”，放在第一张，可换作个人或人物随拍。（约41字）
+【说说配图（都在 moments/*.md 的 images 数组）】
+17) 69ec78f42c406.jpg（1167×2000 竖版）
+位置：moment-1777128883968 第 1 张。
+介绍：说说 moment-1777128883968 的第 1 张竖版生活随拍，卡片中裁切预览，点开可全屏浏览。（约41字）
+18) 69ec73f349b53.jpg（1233×794 横版）
+位置：moment-1777128883968 第 2 张。
+介绍：说说 moment-1777128883968 的第 2 张横版生活随拍，与竖图混排，点击可展开全屏幻灯片。（约40字）
+19) 69eb2a5a6e185.jpg（800×1156 竖版）
+位置：moment-1777128883968 第 3 张。
+介绍：说说 moment-1777128883968 的第 3 张竖幅随拍，图幅较小，用于九宫格缩略与全屏查看。（约39字）
+20) 69eb051552fc5.jpg（1280×1903 竖版）
+位置：moment-1777128883968 第 4 张。
+介绍：说说 moment-1777128883968 的第 4 张竖版生活随拍，高挑尺寸，卡片中按比例裁切为小图。（约38字）
+21) 69eae1f8589c8.jpg（1280×2276 超长竖版）
+位置：moment-1777128883968 第 5 张。
+介绍：说说 moment-1777128883968 的第 5 张超长竖幅随拍，画面偏窄高，适合手机全屏观看。（约37字）
+22) 69ead859e64b3.jpg（900×1273 竖版）
+位置：moment-1777128883968 第 6 张。
+介绍：说说 moment-1777128883968 的第 6 张竖版随拍，中规图幅，适合九宫格与全屏浏览切换。（约38字）
+23) 69ead0d347f8a.jpg（1279×1752 竖版）
+位置：moment-1777128883968 第 7 张。
+介绍：说说 moment-1777128883968 的第 7 张竖版随拍，画面略高，可换成你同挡的生活瞬间。（约36字）
+24) 69eaccb49631a.jpg（1000×1576 竖版）
+位置：moment-1777128883968 第 8 张。
+介绍：说说 moment-1777128883968 的第 8 张竖版随拍，中等尺寸，卡片中做缩略预览与全屏展开。（约39字）
+25) 69e88b01d2ff1.jpg（2275×1280 横版）
+位置：moment-1777128883968 第 9 张。
+介绍：说说 moment-1777128883968 的第 9 张横版宽幅图，为该条稀有的横图，适合全屏铺展。（约38字）
+26) 69e83c547409f.jpg（1279×1810 竖版）
+位置：moment-1777128883968 第 10 张。
+介绍：说说 moment-1777128883968 的第 10 张竖版随拍，高版构图，作为该条说说九宫格的最后一张。（约42字）
+27) 69eda7f6b9269.jpg（715×900 竖版）
+位置：moment-1777182725435 第 1 张。
+介绍：说说 moment-1777182725435 的第 1 张竖版小图，尺寸偏小，放在卡片缩略与全屏轮播中。（约39字）
+28) 69e72dacda050.jpg（1061×1500 竖版）
+位置：moment-1777182725435 第 2 张。
+介绍：说说 moment-1777182725435 的第 2 张竖版随拍，常规预览尺寸，可替换为你的同挡照片。（约38字）
+29) 69e7208ed2812.jpg（990×1505 竖版）
+位置：moment-1777182725435 第 3 张。
+介绍：说说 moment-1777182725435 的第 3 张竖版随拍，为该条说说的最后一张图，点击可全屏。（约39字）
+【未挂载的旧图引用（在代码内作为兜底，不在当前页面显示）】
+30) https://images.unsplash.com/photo-1550751827-4bd374c3f58b（文章/杂谈无封面时的兜底图）
+介绍：代码中保留的无封面兜底远程图链接，当前所有内容已设定 cover，页面不会实际显示它。（约37字）
+31) https://images.unsplash.com/photo-1451187580459-43490279c0fa（浅葱号记录无图兜底）
+介绍：浅葱号舰船记录未带图时的兜底远程图链接，当前记录均带封面/图片，一般不会显示。（约37字）
+【模糊背景（带毛玻璃模糊的背景部分）】
+- 全站背景轮播的 3 张图（上面的 8、9、10）都经过“背景模糊层”处理：layout.tsx 在图上盖了 backdrop-blur-md 半透明层、流动渐变层与两团 100px 模糊光晕；卡片再叠 backdrop-blur-md/xl 形成毛玻璃效果。要换“模糊背景图”就改 siteConfig.bgGroups[0].images（并同步 bgImages）。
+
+================================================================
+第十六部分：超链接总表（站内 + 站外）
+================================================================
+站内路由（next/link，静态导出后为对应路径）：
+- 导航栏：/ 首页、/projects 项目、/timeline 归档、/photowall 照片墙、/music 音乐、/tree 灵境、/moments 说说、/chatter 杂谈、/about 关于（手机转盘不含 /tree）。
+- 首页名片整卡 → /about；CloudPlayer 整卡 → /music；照片墙大海报 → /photowall；搜索/文章轮播/归档卡片 → /posts/{slug}；说说轮播 → /chatter/{slug}。
+- 邮件/清单：无外链；文章/杂谈/关于页正文内若有 Markdown 链接会由渲染器输出（当前文章正文无链接，只有 frontmatter cover 图片地址）。
+站外链接：
+- 首页/详情侧栏 GitHub 图标 → https://github.com/yao-jiale（新标签页）。
+- 项目页项目卡片 → data/projects.ts 的 githubUrl = https://github.com/heiehiehi/Computational_Chemistry_Tool（可改）。
+- 每日选刊“查看原文” → 数据里的 selected.url（当前数据为空，不显示）。
+- 已删除的：ICP 备案链接、评论区/登录、友链页、旧 Gitee/WeChat 标签、自动复制剪贴板行为。
+修改超链接位置：siteConfig.social.*（社交），data/projects.ts 的 githubUrl（项目），data/dailyBriefing.json（选刊原文），posts/chatters md 正文里的 [文字](链接)。
+
+================================================================
+第十七部分：其他组件、页面组件与药瓶组件索引
+================================================================
+【页面级】app/page.tsx（首页）、app/projects/*、app/timeline/page.tsx、app/photowall/*、app/music/*、app/tree/*、app/moments/*、app/chatter/*、app/about/*。
+【全站组件】
+- Navbar.tsx 导航；SplashScreen.tsx 加载页；PageTransition.tsx 过渡动画；ThemeProvider.tsx + ThemeToggleBlock.tsx 日夜主题；BackgroundSlider.tsx 背景轮播；BackgroundEffects.tsx / ClickEffect.tsx 粒子；DanmakuBackground.tsx 弹幕；FloatingPlayer.tsx 浮动播放；GlobalToolbox.tsx 工具箱；MobileBackButton.tsx 手机返回；SiteDashboard.tsx 底栏；SearchBar.tsx 首页搜索；ProfileCard.tsx / ClientSocials.tsx 名片与社交；LatestPostsCarousel / LatestChatterCarousel 轮播；CloudPlayer / LyricBar / MusicProvider / MusicPlayer 音乐系统；DailyBriefing.tsx 每日选刊。
+- ColorDate.tsx 统一灰色日期（全站日期都用它）；TodayCalendar.tsx 今日动态日历；ClientTOC.tsx 文章右侧目录（Table of Contents）；ToastProvider.tsx 提示（首页包裹，现仅占位用）；AboutClient.tsx 关于页；TimelineClient/TimelineNode 归档；ChatterBoard 杂谈列表；MomentList 说说列表。
+【灵境与药瓶组件】
+- CreativeWorkshopClient.tsx 灵境壳与两个 tab；AlchemyLab.tsx 记忆炼金室（档案板、徽章墙、全图鉴、LiquidFlask 玻璃药水瓶、StickyNote 便利贴纸、MagicTooltip 悬停框）；DijiangModel.tsx 浅葱号舰船（分类按钮、层叠记录卡、HologramShip/Canvas 点云 3D、全图鉴、DATA SUMMARY）；OperatorRecreation.tsx 未挂载（旧版预留）。
+- 药瓶数据构建：从 posts / chatters / moments 中筛出“当前月份”的条目，每条生成一个 LiquidFlask（按类型着色：post 蓝 #3b82f6 / chatter 橙 #f59e0b / moment 绿 #10b981），位置随机打散、每架 8 个；鼠标悬停弹出 MagicTooltip（标题/内容/类型）。
+- 徽章与等级：enableLevelSystem=true 时计算经验；当前已固定 Lv.50（remainingExp=0，progressPercent=100.0），全部等级徽章解锁；徽章数据来自 posts/chatters/moments/albums/friends 的数量统计。
+【未挂载/已删组件】
+- 已删除文件：components/Comments.tsx、components/MomentComments.tsx、components/LabComments.tsx；app/friends/ 整个目录。
+- 保留但未挂载（旧版预留）：components/CyberCat.tsx（猫）、BigFishPet.tsx/BigFishAnimation.tsx（大肥鱼）、WeatherWidget / WeatherEffect / Fireflies / WindyGrass / GlobalSnow / Sakura / BigFishAnimation 等装饰组件（layout 未引用）。
+- data/petSelection.json 已无引用。
+
+================================================================
+第十八部分：所有功能的实现方法（备注）
+================================================================
+1. 静态站点生成：仿 Next.js 项目（package.json + next.config.ts 的 STATIC_EXPORT / traillingSlash；.github/workflows/deploy.yml 在 push main 时 rm -rf app/api、npm ci、STATIC_EXPORT/NEXT_PUBLIC_STATIC_EXPORT 构建、输出 out 并部署 GitHub Pages）。
+2. 全站配置驱动：siteConfig.ts 作为控制中心；所有页面读它来渲标题/头像/社交/背景/弹幕/徽章/建站日期；改它多处同步。
+3. 内容解析：posts/chatters/moments/app/about 的 Markdown 由 gray-matter 读 frontmatter，正文由 lib/renderMarkdown.mjs 渲染为 HTML；文章/杂谈页用 dangerouslySetInnerHTML 注入；页面在构建时读文件生成静态内容。
+4. 自动目录（TOC）：app/posts/[slug]/page.tsx 的 extractToc 用 /^(#{1,3})\s+(.+)$/ 扫描正文标题生成 {level,text,id}；ClientTOC 渲为右侧 “Table of Contents” 并监听滚动高亮；改正文标题就会改目录。
+5. 日期统一：components/ColorDate.tsx 提供 formatDateCN（年/月/日中文，无时间）与 ColorDate 组件（灰色 span，继承页面正文字体）；全站首页轮播、文章/杂谈详情、归档、搜索、说说、相册、灵境记录、日历都用它。
+6. 今日日历：components/TodayCalendar.tsx（“use client”）用 new Date() 取真实今天，每 60 秒刷新；generateCalendarMatrix 按当月第一天星期几生成 7 列月历；今日高亮；只挂在杂谈详情侧栏。
+7. 搜索：SearchBar.tsx（首页）在 posts 的 title/description/tags 里过滤下拉；TimelineClient 在自己的搜索框里查 posts 生成下拉；ChatterBoard 用 searchQuery + activeTag 筛杂谈；MomentList 用 searchQuery 筛说说；ProjectsBoard / PhotoWallClient 各自查项目/相册；均为客户端状态。
+8. 主题：ThemeProvider 把 isDark 存 localStorage（默认深色）；给 html 加/去 .dark；ThemeToggleBlock 点击切换；背景/文字/卡片明暗跟随。
+9. 背景与模糊：BackgroundSlider 以 10 秒轮播 bgGroups 图，各层 absolute 叠放并用 opacity 过渡；layout.tsx 叠加半透明层、流动渐变层、两个 100px 模糊光晕、桌面粒子；卡片用 backdrop-blur-* 做毛玻璃。关闭 useGradient 则只显示背景图。
+10. 弹幕：DanmakuBackground 在 30vh 固定带内随机取 danmakuList 15 条、随机 top/时长/延时，用 float-left 动画从右飘到左；手机端 hidden。
+11. 加载页：SplashScreen 首次进入显示 2200ms，用 sessionStorage('hasSeenSplash') 标记本次会话；退场后给 html 加 splash-seen 显示正文；头像用 /avatar-placeholder.svg。
+12. 页面过渡：PageTransition 是 framer-motion 的 y 20→0、opacity 0→1 弹性动画（0.8s），包裹各页主容器。
+13. 手机导航：Navbar 用 framer-motion 拖拽把手 + 可拖动旋转的圆盘；8 个导航项均匀按 360/8 角度摆布；拖动转盘用角度差累加 rawRotation；关闭时点 ✕；灵境只在 PC 导航显示。
+14. 音乐：MusicProvider 从 /api/music?ids=cloudMusicIds 取歌单（静态站跳过/api，直接显示占位/关闭）；CloudPlayer 首页播器（旋转封面、进度条、上/播/下）；LyricBar 首页歌词打字机；SidebarLyric 详情侧栏 NOW PLAYING；FloatingPlayer 其它页面右下浮动播器（首页隐藏）；music 页面本体只有空页与过渡。
+15. 社交按钮：ProfileCard/ClientSocials 的 SocialBtn 渲染 GitHub/Google/Email/QQ 四个图标，div 上 title={tip} 悬停显示账号；只有 GitHub 包在 <a href> 里可点，Google 无 url 不渲染链接，Email/QQ 只悬停不复制剪贴板。
+16. Toast 提示：ToastProvider.tsx 提供 showToast/useToast，首页包裹；旧版剪贴板复制已消失。
+17. 每日选刊：DailyBriefing 读取 data/briefingConfig.json、dailyBriefing*.json；display.enabled=false 时不显示；有数据时轮播多期、展开目录、收藏/已读、关注方向存 localStorage、点击条目弹出阅读窗并可“查看原文”。
+18. 项目页：ProjectsBoard 过滤 projectsData 的 name/description/tags，CSS Grid 卡片，整卡链 githubUrl；无结果占位。
+19. 归档：TimelineClient 读 posts 的 tags 自动汇总标签按钮，支持卡片模式/链接模式两视图；日期用 ColorDate；文章标题/描述/封面来自 md。
+20. 照片墙：PhotoWallClient 用状态切换相册/内层；搜索过滤相册名/照片描述；相册卡叠放 cover 与后两张照片做毛玻璃堆叠；内层展示相册全部照片，点图全屏。
+21. 说说：MomentList 合并读 moments（app/moments/page.tsx 扫描 moments 目录）；支持搜索、最新/最早排序、两列 masonry 排布；图片点开全屏轮播（左右箭头 + 页码）。
+22. 杂谈：ChatterBoard 瀑布流 cards（两/三列），支持搜索、标签筛选、mood 徽章；详情页 markdown 渲染 + 侧栏（名片/歌词/今日日历/近期记录）；日期统一 ColorDate。
+23. 关于：about/page.tsx 读 about.md 渲染 cover+content；AboutClient 只保留封面、头像、标题“关于我”、正文；英文介绍、研究动态 tab 已删。
+24. 灵境等级与徽章：AlchemyLab/DijiangModel 用 useMemo 统计 posts/chatters/moments 数量与日期，生成经验与 6 类徽章（等级/文章/杂谈/思绪/照片/友链）；当前等级固定 Lv.50 满级，所以等级徽章全亮、进度 100%。
+25. 药瓶：AlchemyLab 的 shelvesData 把每月 post/chatter/moment 打散分到 6+ 个木架，每个 8 瓶；LiquidFlask 用 clipPath 做玻璃瓶、彩色液位与气泡动画；悬停 MagicTooltip 显示 title/content/type；点击按类型跳详情或 /moments；StickyNote 显示留言贴纸。
+26. 浅葱号舰船：DijiangModel 用 @react-three/fiber Canvas 加载 /spaceship.bin 点云粒子与 THREE 着色器生成 3D 舰船（金色 #eab308）；四个分类按钮切换左侧层叠数据卡片（情报卷宗/终端通讯/观测信标/访客申请），卡片图/文字来自 posts/chatters/moments 的封面与标题；月份切换底部；含 DATA SUMMARY 计数与全图鉴 Modal。
+27. 工具箱：GlobalToolbox 左下悬浮钮开关面板，TOOL_REGISTRY 数组注册工具；当前仅计算器 CalculatorTool（C/括号/四则运算/=/小数点，eval 安全过滤）；加新工具方往数组加 {id,name,icon,component}。
+28. 装饰粒子：ClickEffect 监听鼠标点击迸发粒子；BackgroundEffects 生成背景光点/萤火特效；layout 仅在桌面端（hidden md:block）挂载以减少手机负担。
+29. 删除项：评论区（Gitalk）已完全移除（Comments/MomentComments/LabComments 文件删除 + 各页引用删除 + siteConfig.gitalkConfig 删）；友链页与导航链接已删；备案链与右下角猫已删；旧版“我的主页”文字改为图标；音乐页删了唱片与中文提示。
+30. 视觉与字体：正文区域使用 .prose 类；全站 body 字体 font-serif；标题/徽章等用 font-black/font-bold；等宽字 font-mono 仅用于部分技术标签（日期不再用它）。Tailwind 仿制类名（如 text-slate-*/bg-white/40/backdrop-blur-md 等）由项目已有样式体系支持。
+31. 部署/上传：PowerShell 在 XHBlogs 目录执行 git add -A → git commit -m "说明" → git push origin main；push 后 GitHub Actions 自动 Deploy to GitHub Pages（约 1~2 分钟），线上 https://yao-jiale.github.io，强刷 Ctrl+F5。
+
+================================================================
+第十九部分：同步修改备注（改一个会影响哪些）
+================================================================
+- siteConfig.ts：标题/作者/简介/头像/导航三段/社交/背景/弹幕/底部徽章/建站日 → 全站同步。
+- public/avatar.jpg → 首页名片、文章/杂谈/关于头像、favicon（加载页用的是 avatar-placeholder.svg，不是它）。
+- components/ColorDate.tsx → 全站所有日期（颜色、格式、字体）。
+- components/TodayCalendar.tsx → 仅杂谈详情侧栏日历。
+- posts/*.md → 首页最新文章轮播、归档页、首页搜索、文章详情、灵境药瓶、浅葱号舰船记录、关于页统计。
+- chatters/*.md → 首页杂谈轮播、杂谈列表与详情、首页搜索（只搜文章）、灵境药瓶/舰船、杂谈页标签。
+- moments/*.md → 说说页、灵境药瓶、浅葱号舰船“观测信标”记录。
+- data/albums.ts → 首页照片墙大海报（第一相册）、照片墙页、首页/灵境照片数量徽章。
+- data/projects.ts → 项目页卡片与 GitHub 链接。
+- app/about/about.md → 关于页封面/正文。
+- data/friends.ts → 灵境“羁绊结弦”徽章计数（友链页已删，无其它显示）。
+- app/layout.tsx / components/Navbar.tsx → 全站外观、所有页导航；改布局/顶栏影响每一页。
+- components/ClientTOC.tsx + posts 标题 → 文章页右侧目录随正文标题自动变。
+- siteConfig.chatterTitle / chatterDescription → 杂谈列表大标题与副标题。
+- ThemeProvider/ThemeToggleBlock → 全站明暗与颜色。
+- 弹幕 danmakuList → 全站背景弹幕（桌面端）。
+- 音乐 cloudMusicIds / MusicProvider → 首页播放器、侧栏 NOW PLAYING、浮动播放器（music 空页不受影响）。
+
+================================================================
+文件结束。（日志：2026年12月19日 初始版；下次改完把顶部日期改成当天）
+================================================================
