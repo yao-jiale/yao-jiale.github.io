@@ -14,8 +14,20 @@ import { siteConfig } from '../../../siteConfig';
 import ClientSocials from '../../../components/ClientSocials';
 import ClientTOC from '../../../components/ClientTOC';
 import BackButton from '../../../components/BackButton';
-import Comments from '../../../components/Comments';
 import SidebarLyric from '../../../components/SidebarLyric';
+
+function formatDateCN(dateString: string) {
+  if (!dateString) return '';
+  const d = new Date(dateString);
+  if (isNaN(d.getTime())) return dateString;
+  const year = d.getFullYear();
+  const month = d.getMonth() + 1;
+  const day = d.getDate();
+  const hours = d.getHours();
+  const mins = d.getMinutes();
+  if (hours === 0 && mins === 0) return `${year}年${month}月${day}日`;
+  return `${year}年${month}月${day}日 早上${hours}点`;
+}
 
 export async function generateStaticParams() {
   const postsDirectory = path.join(process.cwd(), 'posts');
@@ -144,7 +156,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
                 <div className="flex flex-wrap items-center gap-2 md:gap-3">
                   <div className="flex items-center gap-1.5 md:gap-2 text-indigo-700 dark:text-indigo-400 font-bold bg-white/30 dark:bg-slate-900/50 px-3 md:px-4 py-1.5 md:py-2 rounded-full w-max text-xs md:text-sm transition-colors duration-700 shadow-sm border border-white/20 dark:border-white/5">
                     <svg className="w-3 h-3 md:w-4 md:h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                    写作时间：{postData.date}
+                    写作时间：{formatDateCN(postData.date)}
                   </div>
 
                   {postData.tags.map((tag: string) => (
@@ -271,10 +283,6 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
                 />
               </div>
 
-              <div className="mt-12 md:mt-16">
-                <Comments />
-              </div>
-
             </div>
           </article>
 
@@ -296,7 +304,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
                 {recentPosts.map(p => (
                   <Link key={p.slug} href={`/posts/${p.slug}`} className="group block">
                     <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">{p.title}</h4>
-                    <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1 font-bold uppercase">{p.date}</p>
+                    <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1 font-bold uppercase">{formatDateCN(p.date)}</p>
                   </Link>
                 ))}
               </div>

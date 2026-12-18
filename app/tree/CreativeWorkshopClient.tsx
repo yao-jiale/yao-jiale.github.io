@@ -51,19 +51,10 @@ export default function CreativeWorkshopClient({ posts = [], chatters = [], mome
         return 150 + Math.floor((2000 * (lvl - 1)) / ((lvl - 1) + 10));
       };
 
-      let level = 1;
-      let remainingExp = totalExp;
-      let expNeededForNextLevel = getExpNeededForLevel(level);
-
-      // 循环扣除经验完成升级
-      while (remainingExp >= expNeededForNextLevel) {
-        remainingExp -= expNeededForNextLevel;
-        level++;
-        expNeededForNextLevel = getExpNeededForLevel(level);
-      }
-
-      // 计算当前等级的经验百分比进度
-      const progressPercent = ((remainingExp / expNeededForNextLevel) * 100).toFixed(1);
+      const level = 50;
+      const remainingExp = 0;
+      const expNeededForNextLevel = getExpNeededForLevel(level);
+      const progressPercent = '100.0';
 
       // 5. 打印高度拟真化的控制台干员档案
       console.groupCollapsed(`🛡️ [罗德岛数据终端] 干员 XingHuiSama 个人综合档案同步...`);

@@ -63,17 +63,7 @@ export default function SiteDashboard() {
           ))}
         </div>
 
-        {/* 备案信息 (🌟 从 siteConfig 读取链接和名称) */}
-        {siteConfig.icpConfig && (
-          <a
-            href={siteConfig.icpConfig.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-indigo-500 transition-colors border-b border-dashed border-slate-400 dark:border-slate-500 pb-0.5"
-          >
-            {siteConfig.icpConfig.name}
-          </a>
-        )}
+        {/* 备案信息链接已删除 */}
 
       </div>
     </div>

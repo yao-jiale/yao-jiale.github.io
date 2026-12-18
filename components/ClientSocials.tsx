@@ -37,12 +37,17 @@ export default function ClientSocials() {
 
   return (
     <div className="flex gap-2 flex-wrap justify-center mt-4">
-      <SocialBtn type="github" url={siteConfig.social?.github} />
-      <SocialBtn type="gitee" url={siteConfig.social?.gitee} />
+      <a
+        href={siteConfig.social?.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="h-8 px-3 rounded-lg bg-white/50 dark:bg-slate-700/50 flex items-center justify-center text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:bg-indigo-500 hover:text-white transition-all duration-300 border border-white/40 dark:border-white/10 shadow-sm"
+      >
+        我的主页
+      </a>
       <SocialBtn type="google" url={siteConfig.social?.google} />
       <SocialBtn type="email" onClick={() => copyToClipboard(siteConfig.social?.email || '', '邮箱')} />
       <SocialBtn type="qq" onClick={() => copyToClipboard(siteConfig.social?.qq || '', 'QQ号')} />
-      <SocialBtn type="wechat" onClick={() => copyToClipboard(siteConfig.social?.wechat || '', '微信号')} />
     </div>
   );
 }

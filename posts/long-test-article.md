@@ -1,10 +1,10 @@
 ---
-title: 多靶点激酶抑制剂筛选：从虚拟到现实的漫长征途
-date: '2026-03-26 07:00:00'
+title: "dot"
+date: "2026-05-27 07:00:00"
 tags:
-- 学术
-- 深度学习
-- GROMACS
+- d3
+- d4
+- d5
 mood: ''
 cover: https://bu.dusays.com/2026/03/24/69c1e38b4c370.jpg
 description: 一篇超长的技术记录，详细阐述了我们在 STAT3/JAK2 抑制剂研发过程中，如何使用图神经网络和分子动力学进行多尺度模拟。

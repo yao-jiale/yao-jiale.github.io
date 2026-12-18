@@ -6,8 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircleHeart, ChevronLeft, ChevronRight, BookOpen, ScrollText, Coffee, FileText, Sparkles, Award, Shield, X, Grid, LockKeyhole, Camera, Users, Sprout } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
-// 🌟 引入定制的无干扰留言板组件与站点配置
-import LabComments from '../../components/LabComments';
+// 🌟 引入定制的装饰图标与站点配置
 import { siteConfig } from '../../siteConfig';
 
 // 🌟 引入相册与友链数据以统计徽章 (请确保路径正确，如果报错请调整 ../ 的数量)
@@ -244,16 +243,11 @@ export default function AlchemyLab({ posts = [], chatters = [], moments = [] }: 
       return 150 + Math.floor((2000 * (lvl - 1)) / ((lvl - 1) + 10));
     };
 
-    let level = 1;
-    let remainingExp = totalExp;
-    let expNeededForNextLevel = getExpNeededForLevel(level);
-
-    while (remainingExp >= expNeededForNextLevel) {
-      remainingExp -= expNeededForNextLevel;
-      level++;
-      expNeededForNextLevel = getExpNeededForLevel(level);
-    }
-    const progressPercent = ((remainingExp / expNeededForNextLevel) * 100).toFixed(1);
+    // 🌟 等级固定为最高级 Lv.50
+    const level = 50;
+    const remainingExp = 0;
+    const expNeededForNextLevel = getExpNeededForLevel(level);
+    const progressPercent = '100.0';
 
     // ==========================================
     // 🛡️ 全图鉴生成器 (显式配置，精准控制)
@@ -359,26 +353,8 @@ export default function AlchemyLab({ posts = [], chatters = [], moments = [] }: 
 
   useEffect(() => {
     if (!mounted) return;
-    let isMounted = true;
-    const fetchGitalkComments = async () => {
-      try {
-        const { owner, repo } = siteConfig.gitalkConfig;
-        const targetLabel = `workshop-${currentMonthStr}`;
-        const issueRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/issues?labels=${targetLabel}`);
-        const issues = await issueRes.json();
-        if (issues && issues.length > 0) {
-          const commentsRes = await fetch(issues[0].comments_url);
-          const comments = await commentsRes.json();
-          if (isMounted && Array.isArray(comments)) {
-            setRealWishes(comments.map((c: any) => ({ id: c.id.toString(), content: c.body, author: c.user.login, type: 'wish', date: currentMonthStr + '-01' })));
-            return;
-          }
-        }
-        if (isMounted) setRealWishes([]);
-      } catch (err) { if (isMounted) setRealWishes([]); }
-    };
-    fetchGitalkComments();
-    return () => { isMounted = false; };
+    setRealWishes([]);
+    return () => {};
   }, [currentMonthStr, mounted]);
 
   const { shelvesData, stickyNotes, stats } = useMemo(() => {
@@ -684,14 +660,6 @@ export default function AlchemyLab({ posts = [], chatters = [], moments = [] }: 
             ))}
           </motion.div>
         </AnimatePresence>
-      </div>
-
-      {/* 留言区域 */}
-      <div className="w-full max-w-4xl mx-auto mt-10 mb-16 px-4">
-         <h2 className="text-xl font-black text-[#8b6b4a] mb-2 font-serif text-center uppercase tracking-widest border-b border-[#8b6b4a]/30 pb-4">
-            「 {formattedMonth} 的访客留言簿 」
-         </h2>
-         <LabComments key={`gitalk-${currentMonthStr}`} pageId={`workshop-${currentMonthStr}`} />
       </div>
 
     </motion.div>
