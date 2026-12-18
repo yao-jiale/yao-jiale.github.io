@@ -27,8 +27,7 @@ function formatDateCN(dateString: string) {
   const day = d.getDate();
   const hours = d.getHours();
   const mins = d.getMinutes();
-  if (hours === 0 && mins === 0) return `${year}年${month}月${day}日`;
-  return `${year}年${month}月${day}日 早上${hours}点`;
+  return `${year}年${month}月${day}日`;
 }
 
 export async function generateStaticParams() {

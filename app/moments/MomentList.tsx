@@ -13,8 +13,7 @@ function timeAgo(dateStr: string) {
   const day = date.getDate();
   const hours = date.getHours();
   const mins = date.getMinutes();
-  if (hours === 0 && mins === 0) return `${year}年${month}月${day}日`;
-  return `${year}年${month}月${day}日 早上${hours}点`;
+  return `${year}年${month}月${day}日`;
 }
 
 export default function MomentList({ moments, authorName, avatarUrl }: any) {
