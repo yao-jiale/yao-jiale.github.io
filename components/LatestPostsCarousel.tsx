@@ -48,7 +48,7 @@ export default function LatestPostsCarousel({ posts }: { posts: any[] }) {
         <div className="flex items-center gap-2 mb-3">
           <span className="px-3 py-1 bg-indigo-500/80 backdrop-blur-lg rounded-full text-[10px] text-white font-black uppercase tracking-widest shadow-lg">Latest Insight</span>
           {currentPost.formattedDate && (
-            <span className="px-2 py-1 bg-black/40 backdrop-blur-md border border-white/20 rounded-full text-[10px] text-white/90 font-mono tracking-wider">
+            <span className="px-2 py-1 bg-black/40 backdrop-blur-md border border-white/20 rounded-full text-[10px] text-white/90 tracking-wider">
               <i className="ri-time-line mr-1"></i><ColorDate date={currentPost.date} />
             </span>
           )}
