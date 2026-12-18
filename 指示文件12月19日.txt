@@ -203,7 +203,7 @@
 ================================================================
 第八部分：灵境页（/tree）
 ================================================================
-页面文件：app/tree/page.tsx；主壳：app/tree/CreativeWorkshopClient.tsx；两个子模块：AlchemyLab.tsx（记忆炼金室）、DijiangModel.tsx（浅葱号舰船）
+页面文件：app/tree/page.tsx；主壳：app/tree/CreativeWorkshopClient.tsx；两个子模块：AlchemyLab.tsx（记忆炼金室）、QianconghaoModel.tsx（浅葱号舰船）
 ----------------------------------------------------------------
 8.0 灵境公共页头
 | 大标题 | 灵境（左侧树形图标） | CreativeWorkshopClient.tsx <h1> |
@@ -249,8 +249,8 @@
 超链接：点击药瓶 → post 跳 /posts/{slug}；chatter 跳 /chatter/{slug}；moment 跳 /moments；留言当前无数据（已删除评论区，清空）。
 图片：无实拍图；药瓶为纯 CSS/SVG 图形；徽章为矢量图标。
 ----------------------------------------------------------------
-8.2 浅葱号舰船（DijiangModel）· 舰船页
-组件：app/tree/DijiangModel.tsx
+8.2 浅葱号舰船（QianconghaoModel）· 舰船页
+组件：app/tree/QianconghaoModel.tsx
 | 加载文字 | CONNECTING TO PRTS...（已注释掉的旧加载文字） | mounted 前占位 |
 | 舰船编号 | END-01 | 左上角大标题 |
 | 舰船英文信息 | CLASS: INTERSTELLAR CRUISER；AFFILIATION: ENDFIELD INDUSTRIES | 编号下方小字（原拼写保留） |
@@ -467,8 +467,8 @@
 14.1 文章 posts/*.md
 位置：posts/2222.md、posts/first.md、posts/long-test-article.md
 frontmatter 字段：title（dot）、date（2026-05-27 07:00:xx）、description、cover、tags、mood。
-- 2222.md：title "dot"，description "记录一下基础的模拟设置过程"，cover 69c1e38b346cb，tags d1/d5；正文小标题“终于建好博客了！”+ 一段分子动力学文字。
-- first.md：title "dot"，description 同上，cover 69c1e38b346cb，tags d1/d2/d5；正文同 2222。
+- 2222.md：title "dot"，cover 69c1e38b346cb，tags d1/d5；正文小标题“初音未来与宝可梦联动介绍”，描述初音未来与宝可梦的跨界联动企划（歌声与冒险、联动曲目/插图/舞台）。
+- first.md：title "dot"，description 同上，cover 69c1e38b346cb，tags d1/d2/d5；正文仍为“终于建好博客了！”+ 分子动力学文字（与 2222 旧版相同，按用户指示未改）。
 - long-test-article.md：title "dot"，date 2026-05-27 07:00:00，tags d1/d2/d3，cover 69c1e38b4c370；正文仅“## 宝可梦地平线”与一段简介（300 字内）；TOC 自动只生成“宝可梦地平线”这一条。旧第一章/收益/测试用文章已删，正文无超链接（唯一 http 是 cover 图片 URL）。
 同步：改任一 md 的 title/date/description/cover/tags → 首页轮播 + 归档 + 搜索 + 文章详情 + 灵境药瓶/舰船记录 + 关于页数据 全同步。
 14.2 杂谈 chatters/*.md
@@ -507,7 +507,7 @@ frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、descript
 位置：当前未被任何页面引用（旧宠物已删）。
 介绍：原站遗留的猫咪形 PNG 素材图，现页里不显示，可删除或换成自己的装饰图备选用。（约38字）
 5) /spaceship.bin（692 KB 二进制点云，非普通图）
-位置：灵境浅葱号舰船 3D 模型粒子数据（DijiangModel 的 fetch）。
+位置：灵境浅葱号舰船 3D 模型粒子数据（QianconghaoModel 的 fetch）。
 介绍：星舰点云二进制文件，为浅葱号舰船 3D 全息模型提供粒子造型数据，改动需重新生成点云。（约42字）
 6) /file.svg、/globe.svg、/next.svg、/vercel.svg、/window.svg
 位置：图标/装饰素材（多数在旧版或未直接挂载）。
@@ -613,7 +613,7 @@ frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、descript
 - Navbar.tsx 导航；SplashScreen.tsx 加载页；PageTransition.tsx 过渡动画；ThemeProvider.tsx + ThemeToggleBlock.tsx 日夜主题；BackgroundSlider.tsx 背景轮播；BackgroundEffects.tsx / ClickEffect.tsx 粒子；DanmakuBackground.tsx 弹幕；FloatingPlayer.tsx 浮动播放；GlobalToolbox.tsx 工具箱；MobileBackButton.tsx 手机返回；SiteDashboard.tsx 底栏；SearchBar.tsx 首页搜索；ProfileCard.tsx / ClientSocials.tsx 名片与社交；LatestPostsCarousel / LatestChatterCarousel 轮播；CloudPlayer / LyricBar / MusicProvider / MusicPlayer 音乐系统；DailyBriefing.tsx 每日选刊。
 - ColorDate.tsx 统一灰色日期（全站日期都用它）；TodayCalendar.tsx 今日动态日历；ClientTOC.tsx 文章右侧目录（Table of Contents）；ToastProvider.tsx 提示（首页包裹，现仅占位用）；AboutClient.tsx 关于页；TimelineClient/TimelineNode 归档；ChatterBoard 杂谈列表；MomentList 说说列表。
 【灵境与药瓶组件】
-- CreativeWorkshopClient.tsx 灵境壳与两个 tab；AlchemyLab.tsx 记忆炼金室（档案板、徽章墙、全图鉴、LiquidFlask 玻璃药水瓶、StickyNote 便利贴纸、MagicTooltip 悬停框）；DijiangModel.tsx 浅葱号舰船（分类按钮、层叠记录卡、HologramShip/Canvas 点云 3D、全图鉴、DATA SUMMARY）；OperatorRecreation.tsx 未挂载（旧版预留）。
+- CreativeWorkshopClient.tsx 灵境壳与两个 tab；AlchemyLab.tsx 记忆炼金室（档案板、徽章墙、全图鉴、LiquidFlask 玻璃药水瓶、StickyNote 便利贴纸、MagicTooltip 悬停框）；QianconghaoModel.tsx 浅葱号舰船（分类按钮、层叠记录卡、HologramShip/Canvas 点云 3D、全图鉴、DATA SUMMARY）；OperatorRecreation.tsx 未挂载（旧版预留）。
 - 药瓶数据构建：从 posts / chatters / moments 中筛出“当前月份”的条目，每条生成一个 LiquidFlask（按类型着色：post 蓝 #3b82f6 / chatter 橙 #f59e0b / moment 绿 #10b981），位置随机打散、每架 8 个；鼠标悬停弹出 MagicTooltip（标题/内容/类型）。
 - 徽章与等级：enableLevelSystem=true 时计算经验；当前已固定 Lv.50（remainingExp=0，progressPercent=100.0），全部等级徽章解锁；徽章数据来自 posts/chatters/moments/albums/friends 的数量统计。
 【未挂载/已删组件】
@@ -647,9 +647,9 @@ frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、descript
 21. 说说：MomentList 合并读 moments（app/moments/page.tsx 扫描 moments 目录）；支持搜索、最新/最早排序、两列 masonry 排布；图片点开全屏轮播（左右箭头 + 页码）。
 22. 杂谈：ChatterBoard 瀑布流 cards（两/三列），支持搜索、标签筛选、mood 徽章；详情页 markdown 渲染 + 侧栏（名片/歌词/今日日历/近期记录）；日期统一 ColorDate。
 23. 关于：about/page.tsx 读 about.md 渲染 cover+content；AboutClient 只保留封面、头像、标题“关于我”、正文；英文介绍、研究动态 tab 已删。
-24. 灵境等级与徽章：AlchemyLab/DijiangModel 用 useMemo 统计 posts/chatters/moments 数量与日期，生成经验与 6 类徽章（等级/文章/杂谈/思绪/照片/友链）；当前等级固定 Lv.50 满级，所以等级徽章全亮、进度 100%。
+24. 灵境等级与徽章：AlchemyLab/QianconghaoModel 用 useMemo 统计 posts/chatters/moments 数量与日期，生成经验与 6 类徽章（等级/文章/杂谈/思绪/照片/友链）；当前等级固定 Lv.50 满级，所以等级徽章全亮、进度 100%。
 25. 药瓶：AlchemyLab 的 shelvesData 把每月 post/chatter/moment 打散分到 6+ 个木架，每个 8 瓶；LiquidFlask 用 clipPath 做玻璃瓶、彩色液位与气泡动画；悬停 MagicTooltip 显示 title/content/type；点击按类型跳详情或 /moments；StickyNote 显示留言贴纸。
-26. 浅葱号舰船：DijiangModel 用 @react-three/fiber Canvas 加载 /spaceship.bin 点云粒子与 THREE 着色器生成 3D 舰船（金色 #eab308）；四个分类按钮切换左侧层叠数据卡片（情报卷宗/终端通讯/观测信标/访客申请），卡片图/文字来自 posts/chatters/moments 的封面与标题；月份切换底部；含 DATA SUMMARY 计数与全图鉴 Modal。
+26. 浅葱号舰船：QianconghaoModel 用 @react-three/fiber Canvas 加载 /spaceship.bin 点云粒子与 THREE 着色器生成 3D 舰船（金色 #eab308）；四个分类按钮切换左侧层叠数据卡片（情报卷宗/终端通讯/观测信标/访客申请），卡片图/文字来自 posts/chatters/moments 的封面与标题；月份切换底部；含 DATA SUMMARY 计数与全图鉴 Modal。
 27. 工具箱：GlobalToolbox 左下悬浮钮开关面板，TOOL_REGISTRY 数组注册工具；当前仅计算器 CalculatorTool（C/括号/四则运算/=/小数点，eval 安全过滤）；加新工具方往数组加 {id,name,icon,component}。
 28. 装饰粒子：ClickEffect 监听鼠标点击迸发粒子；BackgroundEffects 生成背景光点/萤火特效；layout 仅在桌面端（hidden md:block）挂载以减少手机负担。
 29. 删除项：评论区（Gitalk）已完全移除（Comments/MomentComments/LabComments 文件删除 + 各页引用删除 + siteConfig.gitalkConfig 删）；友链页与导航链接已删；备案链与右下角猫已删；旧版“我的主页”文字改为图标；音乐页删了唱片与中文提示。
@@ -678,5 +678,5 @@ frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、descript
 - 音乐 cloudMusicIds / MusicProvider → 首页播放器、侧栏 NOW PLAYING、浮动播放器（music 空页不受影响）。
 
 ================================================================
-文件结束。（日志：2026年12月19日 初始版；下次改完把顶部日期改成当天）
+文件结束。（日志：2026年12月19日 初始版；2026年12月19日 更新：舰船组件改名 QianconghaoModel、清理旧拼音标签、2222 文章改为初音未来与宝可梦联动介绍；下次改完把顶部日期改成当天）
 ================================================================

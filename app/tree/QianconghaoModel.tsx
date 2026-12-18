@@ -235,7 +235,7 @@ const TacticalPoint = ({ position, color, isActive, records, categoryName, isIma
 // ==========================================
 // 🌟 5. 解析二进制点云并注入发光粒子特效
 // ==========================================
-const DijiangParticleModel = () => {
+const QianconghaoParticleModel = () => {
   const [pointGeometry, setPointGeometry] = useState<THREE.BufferGeometry | null>(null);
 
   useEffect(() => {
@@ -305,7 +305,7 @@ const HologramShip = ({ activeCategory, currentRecords, router }: any) => {
         {/* 👇 调整这里的 rotation 控制模型的旋转角度 (X, Y, Z轴，弧度制) 👇 */}
         <group rotation={[Math.PI / 0.9, -0.2, 3.0]}>
 
-          <DijiangParticleModel />
+          <QianconghaoParticleModel />
 
           <TacticalPoint position={[-1.0, -0.5, 1.5]} color="#0ea5e9" categoryName="PRTS_DB"
                          isActive={activeCategory === 'post'} records={currentRecords.filter((r:any) => r.type === 'post')} isImageStyle={true} router={router} />
@@ -324,7 +324,7 @@ const HologramShip = ({ activeCategory, currentRecords, router }: any) => {
 // ==========================================
 // 🌟 6. 核心页面渲染
 // ==========================================
-export default function DijiangModel({ posts = [], chatters = [], moments = [] }: any) {
+export default function QianconghaoModel({ posts = [], chatters = [], moments = [] }: any) {
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [sysTip, setSysTip] = useState<string | null>(null);
