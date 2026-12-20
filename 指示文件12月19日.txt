@@ -348,7 +348,7 @@
 | 顶部大图 | cover（about.md 的 cover = https://bu.dusays.com/2026/03/24/69c23dc278c78.jpg） | AboutClient 顶部 img |
 | 头像 | /avatar.jpg（大圆头像） | AboutClient 头像 img |
 | 大标题 | 关于我 | AboutClient <h1> |
-| 正文 | dot（about.md 正文，只保留 dot） | contentHtml |
+| 正文 | dot + 个人简介（姚嘉乐，2005 年出生，东湖/汉阳中小学、武昌大学；学业路线、AI 足迹、项目实践、校园、作品） | about.md → contentHtml |
 | 删掉的内容 | 英文自我介绍、研究动态 tab、评论区 | 已删（不再存在） |
 | 加载占位 | 正在载入档案... | app/about/page.tsx <Suspense fallback> |
 超链接：正文无链接（只有 dot）；社交条目不在本页（关于页不含图标？注：关于页正文区无 ClientSocials，图标在首页/详情侧栏）。
@@ -480,7 +480,7 @@ frontmatter：title dot、date 2026-05-27 07:00:00、tags d1/d2/d3、mood 思考
 frontmatter：id、date 2026-05-27 07:00:00、location 湖北省武汉市、images 数组（第一个 10 张，第二个 0 张，第三个 3 张）；正文 dot。
 同步：说说页、灵境药瓶、浅葱号舰船“观测信标”记录。
 14.4 关于 app/about/about.md
-frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、description ''；正文 dot。
+frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、description ''；正文 dot + 个人简介（原语气，分学业与成长/项目与实践/校园与足迹）。
 同步：关于页封面/正文。
 14.5 其他数据
 - data/projects.ts：项目列表（见第四部分）。
