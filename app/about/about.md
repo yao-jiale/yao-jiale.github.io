@@ -7,8 +7,6 @@ cover: https://bu.dusays.com/2026/03/24/69c23dc278c78.jpg
 description: ''
 ---
 
-dot
-
 你好，我是姚嘉乐。
 
 专注于人工智能、电子商务与软件工程的交叉应用。
