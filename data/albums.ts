@@ -5,7 +5,7 @@ export interface Album { id: string; title: string; description: string; cover: 
 export const albums: Album[] = [
   {
     "id": "terra-journey",
-    "title": "书架",
+    "title": "书间",
     "description": "",
     "cover": "https://bu.dusays.com/2026/03/24/69c24230de927.jpg",
     "date": "2025年5月",

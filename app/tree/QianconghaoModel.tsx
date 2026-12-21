@@ -461,6 +461,9 @@ export default function QianconghaoModel({ posts = [], chatters = [], moments = 
       if (totalFriends >= conf.num) ownedIds.add(id);
     });
 
+    // 🌟 权限认证已达最高级 Lv.50，所有项目（情报卷宗 / 终端通讯 / 观测信标 / 视觉勘测 / 协同协议）自动升级到最高级
+    allCatalogBadges.forEach(b => ownedIds.add(b.id));
+
     const ownedBadges = allCatalogBadges.filter(b => ownedIds.has(b.id));
 
     return {

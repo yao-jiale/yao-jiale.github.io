@@ -78,7 +78,7 @@
 ----------------------------------------------------------------
 2.5 照片墙大海报
 位置：app/page.tsx 中 <Link href="/photowall"> 块
-| 标题 | latestAlbum.title（data/albums.ts 第一相册的 title，现为「书架」） | h3 |
+| 标题 | latestAlbum.title（data/albums.ts 第一相册的 title，现为「书间」） | h3 |
 | 描述 | latestAlbum.description（已清空，条件不渲染） | p |
 | 整块点击 | 跳转 /photowall | Link href |
 图片：latestAlbum.cover = https://bu.dusays.com/2026/03/24/69c24230a4efe.jpg（albums.ts 第一相册 cover）。
@@ -86,7 +86,7 @@
 ----------------------------------------------------------------
 2.6 最新杂谈轮播（LatestChatterCarousel）
 组件：components/LatestChatterCarousel.tsx
-| 显示内容 | 杂谈标题（dot 1.5）、日期（灰色年月日） | currentChatter.title / <ColorDate/> |
+| 显示内容 | 杂谈标题（2026）、日期（灰色年月日） | currentChatter.title / <ColorDate/> |
 | 跳转按钮 | 小箭头图标（aria-label="跳转"） | 底部 |
 | 整卡点击 | 跳转 /chatter/{slug} | Link href |
 图片：当前杂谈 cover（chatters/*.md 的 cover，缺省用站内默认图）。
@@ -178,7 +178,7 @@
 | 搜索占位 | 搜索相册名或照片描述... | input placeholder |
 | 搜索结果标题 | 匹配的单张照片 ({N}) / 相关相册 ({N}) | 两个 h3 |
 | 相册卡角标 | {N} 张照片 | 卡片右下 |
-| 相册标题/描述 | 书架 / 空（description 已删除不显示）；梦中 / 空（data/albums.ts 两相册） | album.title / description |
+| 相册标题/描述 | 书间 / 空（description 已删除不显示）；梦中 / 空（data/albums.ts 两相册） | album.title / description |
 | 相册日期 | 2025年5月 | album.date（灰色） |
 | 返回按钮 | 返回画廊 | 内层顶部按钮 |
 | 相册统计 | 共 {N} 瞬间 | 内层统计行 |
@@ -314,7 +314,7 @@
 | 标签项 | # d1 / # d2 / # d3 ...（自动汇总） | 按钮 |
 | 卡片日期 | 2026年5月27日（灰色） | <ColorDate date={chatter.date}/> |
 | 心情徽章 | ✨ 思考（有 mood 时显示） | 卡片右上 |
-| 卡片标题/正文 | dot 1.5 / dot 1.6（与首页同项目同号） | chatter.title / content 摘要 |
+| 卡片标题/正文 | 2026 / 思索（与首页同项目同号） | chatter.title / content 摘要 |
 | 页标签 title | "杂谈 | " + siteConfig.title | app/chatter/page.tsx metadata |
 | 页标签 description | 日常碎片与灵感记录 | metadata |
 | 无内容未单独给文案（筛选结果为空时列表为空） | — | — |
@@ -324,11 +324,11 @@
 ----------------------------------------------------------------
 10.2 杂谈详情页（/chatter/{slug}）
 页面文件：app/chatter/[slug]/page.tsx
-| 正文标题 | dot 1.5 | chatterData.title |
+| 正文标题 | 2026 | chatterData.title |
 | 日期徽章 | 2026年5月27日（灰色，灰蓝图标） | 头部 <ColorDate/> |
 | 心情徽章 | ✨ 心情：思考（有 mood 时显示） | 头部 |
 | 标签 | # d1 # d2 # d3（来自 md tags） | 头部标签 |
-| 正文 | dot 1.6（Markdown 渲染） | 正文区 |
+| 正文 | 思索（Markdown 渲染） | 正文区 |
 | 侧栏名片 | 头像、YaoJiaLe、dot 1.1、四个社交图标 | 与首页 ProfileCard 同源（siteConfig） |
 | 侧栏 NOW PLAYING | NOW PLAYING（歌词/歌名动态） | SidebarLyric.tsx |
 | 侧栏日历标题 | {今年}年{今月}月，动态今天 | TodayCalendar.tsx 的 ColorDate 标题 |
@@ -471,8 +471,8 @@
 | 1.2 | dot 1.2 | posts/2222.md 的 title（Python 的定义） |
 | 1.3 | dot 1.3 | posts/first.md 的 title（影之诗FLAME 动画介绍） |
 | 1.4 | dot 1.4 | posts/long-test-article.md 的 title（宝可梦地平线） |
-| 1.5 | dot 1.5 | chatters/2026-03-25-originium-research.md 的 title |
-| 1.6 | dot 1.6 | chatters/2026-03-25-originium-research.md 正文（首页轮播摘要、杂谈卡片/详情正文） |
+| 1.5 | 2026 | chatters/2026-03-25-originium-research.md 的 title |
+| 1.6 | 思索 | chatters/2026-03-25-originium-research.md 正文（首页轮播摘要、杂谈卡片/详情正文） |
 | 2.1 | dot 2.1 | 项目页页头标题（ProjectsBoard h1） |
 | 2.2 | dot 2.2 | 项目页页头描述（ProjectsBoard p） |
 | 2.3 | dot 2.3 | data/projects.ts 项目 name |
@@ -482,7 +482,7 @@
 | 7.3 | dot 7.3 | moments/moment-1777182725435.md 正文 |
 | 8.1 | dot 8.1 | siteConfig.chatterTitle（杂谈列表大标题） |
 | 8.2 | dot 8.2 | siteConfig.chatterDescription（杂谈列表副标题） |
-（照片墙页 / 关于页 / 音乐页 / 归档 / 灵境 已无 dot 占位；照片墙相册标题为「书架」「梦中」，页题「书镜」）
+（照片墙页 / 关于页 / 音乐页 / 归档 / 灵境 已无 dot 占位；照片墙相册标题为「书间」「梦中」，页题「书镜」）
 ----------------------------------------------------------------
 14.1 文章 posts/*.md
 位置：posts/2222.md、posts/first.md、posts/long-test-article.md
@@ -493,7 +493,7 @@ frontmatter 字段：title（dot 1.2 / 1.3 / 1.4）、date（2026-05-27 07:00:xx
 同步：改任一 md 的 title/date/description/cover/tags → 首页轮播 + 归档 + 搜索 + 文章详情 + 灵境药瓶/舰船记录 + 关于页数据 全同步。
 14.2 杂谈 chatters/*.md
 位置：chatters/2026-03-25-originium-research.md
-frontmatter：title dot 1.5、date 2026-05-27 07:00:00、tags d1/d2/d3、mood 思考、cover 69c1e38b4c370、description ''；正文 dot 1.6。
+frontmatter：title 2026、date 2026-05-27 07:00:00、tags d1/d2/d3、mood 思考、cover 69c1e38b4c370、description ''；正文 思索。
 同步：杂谈列表卡片、详情页、首页轮播、归档/边说边数据、灵境。
 14.3 说说 moments/*.md
 位置：moments/moment-1777128883968.md、moment-1777171461214.md、moment-1777182725435.md
@@ -635,7 +635,7 @@ frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、descript
 【灵境与药瓶组件】
 - CreativeWorkshopClient.tsx 灵境壳与两个 tab；AlchemyLab.tsx 记忆炼金室（档案板、徽章墙、全图鉴、LiquidFlask 玻璃药水瓶、StickyNote 便利贴纸、MagicTooltip 悬停框）；QianconghaoModel.tsx 浅葱号舰船（分类按钮、层叠记录卡、HologramShip/Canvas 点云 3D、全图鉴、DATA SUMMARY）；OperatorRecreation.tsx 未挂载（旧版预留）。
 - 药瓶数据构建：从 posts / chatters / moments 中筛出“当前月份”的条目，每条生成一个 LiquidFlask（按类型着色：post 蓝 #3b82f6 / chatter 橙 #f59e0b / moment 绿 #10b981），位置随机打散、每架 8 个；鼠标悬停弹出 MagicTooltip（标题/内容/类型）。
-- 徽章与等级：enableLevelSystem=true 时计算经验；当前已固定 Lv.50（remainingExp=0，progressPercent=100.0），全部等级徽章解锁；徽章数据来自 posts/chatters/moments/albums/friends 的数量统计。
+- 徽章与等级：enableLevelSystem=true 时计算经验；当前已固定 Lv.50（remainingExp=0，progressPercent=100.0），全部等级徽章解锁；权限认证满级后，其余 5 组（情报卷宗 / 终端通讯 / 观测信标 / 视觉勘测 / 协同协议；炼金室对应 深度文章 / 杂谈随笔 / 瞬间思绪 / 光影回忆 / 羁绊结弦）也自动全部解锁到最高级（代码里 ownedIds 全量加入，不再按条目数量判定）；徽章数据来自 posts/chatters/moments/albums/friends 的数量统计。
 【未挂载/已删组件】
 - 已删除文件：components/Comments.tsx、components/MomentComments.tsx、components/LabComments.tsx；app/friends/ 整个目录。
 - 保留但未挂载（旧版预留）：components/CyberCat.tsx（猫）、BigFishPet.tsx/BigFishAnimation.tsx（大肥鱼）、WeatherWidget / WeatherEffect / Fireflies / WindyGrass / GlobalSnow / Sakura / BigFishAnimation 等装饰组件（layout 未引用）。
@@ -667,7 +667,7 @@ frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、descript
 21. 说说：MomentList 合并读 moments（app/moments/page.tsx 扫描 moments 目录）；支持搜索、最新/最早排序、两列 masonry 排布；图片点开全屏轮播（左右箭头 + 页码）。
 22. 杂谈：ChatterBoard 瀑布流 cards（两/三列），支持搜索、标签筛选、mood 徽章；详情页 markdown 渲染 + 侧栏（名片/歌词/今日日历/近期记录）；日期统一 ColorDate。
 23. 关于：about/page.tsx 读 about.md 渲染 cover+content；AboutClient 只保留封面、头像、标题“关于我”、正文；英文介绍、研究动态 tab 已删。
-24. 灵境等级与徽章：AlchemyLab/QianconghaoModel 用 useMemo 统计 posts/chatters/moments 数量与日期，生成经验与 6 类徽章（等级/文章/杂谈/思绪/照片/友链）；当前等级固定 Lv.50 满级，所以等级徽章全亮、进度 100%。
+24. 灵境等级与徽章：AlchemyLab/QianconghaoModel 用 useMemo 统计 posts/chatters/moments 数量与日期，生成经验与 6 类徽章（等级/文章/杂谈/思绪/照片/友链）；当前等级固定 Lv.50 满级，所以等级徽章全亮、进度 100%；其余各徽章组在 allCatalogBadges 生成后统一 ownedIds.add（权限认证满级 → 全部项目自动升到最高级，全部亮起不带锁）。
 25. 药瓶：AlchemyLab 的 shelvesData 把每月 post/chatter/moment 打散分到 6+ 个木架，每个 8 瓶；LiquidFlask 用 clipPath 做玻璃瓶、彩色液位与气泡动画；悬停 MagicTooltip 显示 title/content/type；点击按类型跳详情或 /moments；StickyNote 显示留言贴纸。
 26. 浅葱号舰船：QianconghaoModel 用 @react-three/fiber Canvas 加载 /spaceship.bin 点云粒子与 THREE 着色器生成 3D 舰船（金色 #eab308）；四个分类按钮切换左侧层叠数据卡片（情报卷宗/终端通讯/观测信标/访客申请），卡片图/文字来自 posts/chatters/moments 的封面与标题；月份切换底部；含 DATA SUMMARY 计数与全图鉴 Modal。
 27. 工具箱：GlobalToolbox 左下悬浮钮开关面板，TOOL_REGISTRY 数组注册工具；当前仅计算器 CalculatorTool（C/括号/四则运算/=/小数点，eval 安全过滤）；加新工具方往数组加 {id,name,icon,component}。
@@ -698,5 +698,5 @@ frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、descript
 - 音乐 cloudMusicIds / MusicProvider → 首页播放器、侧栏 NOW PLAYING、浮动播放器（music 空页不受影响）。
 
 ================================================================
-文件结束。（日志：2026年12月19日 初始版；2026年12月19日 更新：舰船组件改名 QianconghaoModel、清理旧拼音标签、2222 文章改为「Python 的定义」、first 文章改为影之诗FLAME 动画介绍；2026年12月21日 更新：照片墙页标题改「书镜」并删副标题 dot，两相册标题改「书架」「梦中」并清空描述，首页大海报同步；MyGO《影色舞》《聿日笺秋》静态歌单与时间轴台词因无可用静态音频按约跳过；全站 dot 占位按代码顺序编号并同一项目共用序号。下次改完把顶部日期改成当天）
+文件结束。（日志：2026年12月19日 初始版；2026年12月19日 更新：舰船组件改名 QianconghaoModel、清理旧拼音标签、2222 文章改为「Python 的定义」、first 文章改为影之诗FLAME 动画介绍；2026年12月21日 更新：照片墙页标题改「书镜」并删副标题 dot，两相册标题改「书架」「梦中」并清空描述，首页大海报同步；MyGO《影色舞》《聿日笺秋》静态歌单与时间轴台词因无可用静态音频按约跳过；全站 dot 占位按代码顺序编号并同一项目共用序号；2026年12月21日 二次更新：相册「书架」改「书间」，杂谈标题 dot 1.5 改「2026」、正文 dot 1.6 改「思索」，灵境权限认证满级后其余全部徽章项目（情报卷宗/终端通讯/观测信标/视觉勘测/协同协议及炼金室对应项）自动升到最高级全部解锁。下次改完把顶部日期改成当天）
 ================================================================

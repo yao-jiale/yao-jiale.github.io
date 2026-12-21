@@ -325,6 +325,9 @@ export default function AlchemyLab({ posts = [], chatters = [], moments = [] }: 
       if (totalFriends >= conf.num) ownedIds.add(id);
     });
 
+    // 🌟 权限认证已达最高级 Lv.50，所有项目（深度文章 / 杂谈随笔 / 瞬间思绪 / 光影回忆 / 羁绊结弦）自动升级到最高级
+    allCatalogBadges.forEach(b => ownedIds.add(b.id));
+
     const ownedBadges = allCatalogBadges.filter(b => ownedIds.has(b.id));
 
     return {
