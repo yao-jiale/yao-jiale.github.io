@@ -12,9 +12,9 @@ export type Project = {
 export const projectsData: Project[] = [
   {
     "id": "proj_1775049332705",
-    "name": "dot",
+    "name": "dot 2.3",
     "githubUrl": "https://github.com/heiehiehi/Computational_Chemistry_Tool",
-    "description": "dot",
+    "description": "dot 2.4",
     "icon": "🚀",
     "tags": [
       "Gromacs",

@@ -5,8 +5,8 @@ export interface Album { id: string; title: string; description: string; cover: 
 export const albums: Album[] = [
   {
     "id": "terra-journey",
-    "title": "dot",
-    "description": "dot",
+    "title": "书架",
+    "description": "",
     "cover": "https://bu.dusays.com/2026/03/24/69c24230de927.jpg",
     "date": "2025年5月",
     "photos": [
@@ -22,8 +22,8 @@ export const albums: Album[] = [
   },
   {
     "id": "history-tour",
-    "title": "dot",
-    "description": "dot",
+    "title": "梦中",
+    "description": "",
     "cover": "https://bu.dusays.com/2026/03/24/69c24230a4efe.jpg",
     "date": "2025年5月",
     "photos": [

@@ -1,5 +1,5 @@
 ---
-title: "dot"
+title: "dot 1.4"
 date: "2026-05-27 07:00:00"
 tags:
 - d1

@@ -51,8 +51,7 @@ export default function PhotoWallClient() {
             <div className="animate-fade-in-up">
               <div className="flex flex-col md:flex-row justify-between items-center mb-16 gap-6">
                 <div>
-                  <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-widest mb-2 transition-colors duration-700">dot</h1>
-                  <p className="text-slate-600 dark:text-slate-400 font-medium tracking-wider transition-colors duration-700">dot</p>
+                  <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-widest mb-2 transition-colors duration-700">书镜</h1>
                 </div>
 
                 <div className="relative w-full md:w-80 group">
@@ -130,7 +129,7 @@ export default function PhotoWallClient() {
                           <h2 className="text-xl font-bold text-slate-900 dark:text-white transition-colors group-hover:text-indigo-600 dark:group-hover:text-indigo-400">{album.title}</h2>
                           <span className="text-[10px] font-black text-slate-500 dark:text-slate-400 bg-white/60 dark:bg-black/30 backdrop-blur-sm px-2 py-0.5 rounded-sm uppercase tracking-wider"><ColorDate text={album.date} /></span>
                         </div>
-                        <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-1">{album.description}</p>
+                        {album.description && <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-1">{album.description}</p>}
                       </div>
                     </div>
                   ))}
@@ -163,7 +162,7 @@ export default function PhotoWallClient() {
                     <span className="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest"><ColorDate text={currentAlbum.date} /></span>
                   </div>
                   <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-wider mb-2">{currentAlbum.title}</h1>
-                  <p className="text-slate-600 dark:text-slate-400 font-medium text-lg">{currentAlbum.description}</p>
+                  {currentAlbum.description && <p className="text-slate-600 dark:text-slate-400 font-medium text-lg">{currentAlbum.description}</p>}
                 </div>
 
                 <div className="text-sm font-bold text-slate-500 dark:text-slate-400 bg-white/40 dark:bg-slate-800/40 backdrop-blur-md px-5 py-2.5 rounded-2xl border border-white/50 dark:border-white/10 shadow-sm">

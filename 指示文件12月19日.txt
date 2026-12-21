@@ -1,7 +1,7 @@
 ================================================================
 姚嘉樂の博客 · 前端静态页说明书（指示文件）
 ================================================================
-文件日期：2026年12月19日（每次改完请把这里改成新的日期，作为日志）
+文件日期：2026年12月21日（每次改完请把这里改成新的日期，作为日志）
 站点目录：D:\简单桌面\XinghuisamaBlogs-main\XHBlogs
 线上地址：https://yao-jiale.github.io
 仓库：https://github.com/yao-jiale/yao-jiale.github.io.git（main 分支）
@@ -45,7 +45,7 @@
 2.2 个人名片（ProfileCard）
 组件：components/ProfileCard.tsx
 | 名字 | YaoJiaLe | siteConfig.authorName |
-| 简介 | dot | siteConfig.bio |
+| 简介 | dot 1.1 | siteConfig.bio |
 | 统计标签 | 文章 / 杂谈 / 照片（数字自动统计） | StatItem 的 label |
 | 社交按钮 | GitHub / Google / Email / QQ 四个图标按钮 | SocialBtn |
 | 悬停提示（title） | GitHub：https://github.com/yao-jiale；Email：3235015692@qq.com；QQ：3235015692；Google 无提示且不可点 | SocialBtn 的 title={tip} |
@@ -68,7 +68,7 @@
 ----------------------------------------------------------------
 2.4 最新文章轮播（LatestPostsCarousel）
 组件：components/LatestPostsCarousel.tsx
-| 显示内容 | 当前文章标题（dot）、日期（灰色年月日） | currentPost.title / <ColorDate date={currentPost.date}/> |
+| 显示内容 | 当前文章标题（dot 1.2 / dot 1.3 / dot 1.4，按轮播顺序）、日期（灰色年月日） | currentPost.title / <ColorDate date={currentPost.date}/> |
 | 分页小圆点 | 5 秒自动切换；圆点可点 | 底部圆点列表 |
 | 整卡点击 | 跳转 /posts/{slug} | Link href |
 | 日期图标 | 小时钟图标 ri-time-line | 日期胶囊左侧 |
@@ -78,15 +78,15 @@
 ----------------------------------------------------------------
 2.5 照片墙大海报
 位置：app/page.tsx 中 <Link href="/photowall"> 块
-| 标题 | latestAlbum.title（data/albums.ts 第一相册的 title，现为 dot） | h3 |
-| 描述 | latestAlbum.description（现为 dot） | p |
+| 标题 | latestAlbum.title（data/albums.ts 第一相册的 title，现为「书架」） | h3 |
+| 描述 | latestAlbum.description（已清空，条件不渲染） | p |
 | 整块点击 | 跳转 /photowall | Link href |
 图片：latestAlbum.cover = https://bu.dusays.com/2026/03/24/69c24230a4efe.jpg（albums.ts 第一相册 cover）。
 同步：改动 data/albums.ts 第一相册的 title/description/cover，这里同步变。
 ----------------------------------------------------------------
 2.6 最新杂谈轮播（LatestChatterCarousel）
 组件：components/LatestChatterCarousel.tsx
-| 显示内容 | 杂谈标题（dot）、日期（灰色年月日） | currentChatter.title / <ColorDate/> |
+| 显示内容 | 杂谈标题（dot 1.5）、日期（灰色年月日） | currentChatter.title / <ColorDate/> |
 | 跳转按钮 | 小箭头图标（aria-label="跳转"） | 底部 |
 | 整卡点击 | 跳转 /chatter/{slug} | Link href |
 图片：当前杂谈 cover（chatters/*.md 的 cover，缺省用站内默认图）。
@@ -138,11 +138,11 @@
 第四部分：项目页（/projects）
 ================================================================
 页面文件：app/projects/page.tsx；展示组件：app/projects/ProjectsBoard.tsx；数据：data/projects.ts
-| 页头标题 | dot | ProjectsBoard.tsx <h1> |
-| 页头描述 | dot | ProjectsBoard.tsx <p> |
+| 页头标题 | dot 2.1 | ProjectsBoard.tsx <h1> |
+| 页头描述 | dot 2.2 | ProjectsBoard.tsx <p> |
 | 搜索占位 | 搜索项目名称、描述或技术栈... | input placeholder |
-| 项目名称 | dot（第 1 个项目） | data/projects.ts 的 name |
-| 项目描述 | dot | data/projects.ts 的 description |
+| 项目名称 | dot 2.3（第 1 个项目） | data/projects.ts 的 name |
+| 项目描述 | dot 2.4 | data/projects.ts 的 description |
 | 项目图标 emoji | 🚀 | data/projects.ts 的 icon |
 | 技术栈标签 | Gromacs、RMSF | data/projects.ts 的 tags |
 | 空结果文字 | 云端尚未建立代号为 [{搜索词}] 的档案... | 底部占位 |
@@ -173,12 +173,12 @@
 第六部分：照片墙页（/photowall）
 ================================================================
 页面文件：app/photowall/page.tsx；展示组件：app/photowall/PhotoWallClient.tsx；数据：data/albums.ts
-| 页头标题 | dot | PhotoWallClient.tsx <h1> |
-| 页头副标题 | dot | 页头 <p> |
+| 页头标题 | 书镜 | PhotoWallClient.tsx <h1> |
+| 页头副标题 | 已删除（原 dot 占位去掉，不渲染） | 页头 <p> 已移除 |
 | 搜索占位 | 搜索相册名或照片描述... | input placeholder |
 | 搜索结果标题 | 匹配的单张照片 ({N}) / 相关相册 ({N}) | 两个 h3 |
 | 相册卡角标 | {N} 张照片 | 卡片右下 |
-| 相册标题/描述 | dot / dot（data/albums.ts 两相册） | album.title / description |
+| 相册标题/描述 | 书架 / 空（description 已删除不显示）；梦中 / 空（data/albums.ts 两相册） | album.title / description |
 | 相册日期 | 2025年5月 | album.date（灰色） |
 | 返回按钮 | 返回画廊 | 内层顶部按钮 |
 | 相册统计 | 共 {N} 瞬间 | 内层统计行 |
@@ -198,7 +198,7 @@
 | 保留文字 | 无（空页面） | MusicClient.tsx |
 超链接：无。
 图片：无。
-备注：首页 CloudPlayer、文章/杂谈侧栏 SidebarLyric、全站浮动播放器 FloaterPlayer 仍会显示歌曲信息；若歌单为空则显示 No Music Available 或不显示。歌单来自 siteConfig.cloudMusicIds（["1809646618","3361076230","1859390262"]）与 /api/music（静态站会跳过并显示占位）。
+备注：首页 CloudPlayer、文章/杂谈侧栏 SidebarLyric、全站浮动播放器 FloaterPlayer 仍会显示歌曲信息；若歌单为空则显示 No Music Available 或不显示。歌单来自 siteConfig.cloudMusicIds（["1809646618","3361076230","1859390262"]）与 /api/music（静态站会跳过并显示占位）。2026-12-21 新增《影色舞》《聿日笺秋》静态歌单 + 时间轴台词的需求：两首均为版权曲，网上无可用静态音频直链且本机无音频文件，按用户要求（纯静态无法实现则跳过）未加入；MusicProvider 的 parseLrc/handleTimeUpdate 时间轴歌词机制已存在，未来放入本地音频即可用。
 
 ================================================================
 第八部分：灵境页（/tree）
@@ -292,7 +292,7 @@
 | 日期 | 2026年5月27日（灰色年月日） | <ColorDate date={moment.date}/>（紧跟 Clock 图标） |
 | 作者名 | YaoJiaLe | app/moments/page.tsx 传入的 authorName（siteConfig.authorName） |
 | 定位标签 | 湖北省武汉市 | moment.location（MapPin 图标） |
-| 正文 | 现为 dot | 各说说的正文（moments/*.md 的 content） |
+| 正文 | dot 7.1 / dot 7.2 / dot 7.3（按 1777128883968 → 1777171461214 → 1777182725435 顺序） | 各说说的正文（moments/*.md 的 content） |
 | 图片计数/全屏 | {i} / {N} | 点开图片全屏层（无文字时只看计数） |
 | 空状态 | 朋友圈空空如也 / 还没有记录下任何生活碎片呢。 | 无说说时 |
 | 搜索无结果 | 没找到相关记忆 / 尝试精简你的搜索词，或者换个心情再次出发。 | 搜索无结果时 |
@@ -307,14 +307,14 @@
 ================================================================
 10.1 杂谈列表页（/chatter）
 页面文件：app/chatter/page.tsx；展示组件：app/chatter/ChatterBoard.tsx
-| 大标题 | dot | siteConfig.chatterTitle（缺省“源石研究笔记”） |
-| 副标题 | dot | siteConfig.chatterDescription（缺省“日常碎片与灵感记录”，外面带 “ ” 引号） |
+| 大标题 | dot 8.1 | siteConfig.chatterTitle（缺省“源石研究笔记”） |
+| 副标题 | dot 8.2 | siteConfig.chatterDescription（缺省“日常碎片与灵感记录”，外面带 “ ” 引号） |
 | 搜索占位 | 搜寻被遗忘的思绪... | input placeholder |
 | 标签首项 | 全部 | 筛选按钮 |
 | 标签项 | # d1 / # d2 / # d3 ...（自动汇总） | 按钮 |
 | 卡片日期 | 2026年5月27日（灰色） | <ColorDate date={chatter.date}/> |
 | 心情徽章 | ✨ 思考（有 mood 时显示） | 卡片右上 |
-| 卡片标题/正文 | dot / dot | chatter.title / content 摘要 |
+| 卡片标题/正文 | dot 1.5 / dot 1.6（与首页同项目同号） | chatter.title / content 摘要 |
 | 页标签 title | "杂谈 | " + siteConfig.title | app/chatter/page.tsx metadata |
 | 页标签 description | 日常碎片与灵感记录 | metadata |
 | 无内容未单独给文案（筛选结果为空时列表为空） | — | — |
@@ -324,12 +324,12 @@
 ----------------------------------------------------------------
 10.2 杂谈详情页（/chatter/{slug}）
 页面文件：app/chatter/[slug]/page.tsx
-| 正文标题 | dot | chatterData.title |
+| 正文标题 | dot 1.5 | chatterData.title |
 | 日期徽章 | 2026年5月27日（灰色，灰蓝图标） | 头部 <ColorDate/> |
 | 心情徽章 | ✨ 心情：思考（有 mood 时显示） | 头部 |
 | 标签 | # d1 # d2 # d3（来自 md tags） | 头部标签 |
-| 正文 | dot（Markdown 渲染） | 正文区 |
-| 侧栏名片 | 头像、YaoJiaLe、dot、四个社交图标 | 与首页 ProfileCard 同源（siteConfig） |
+| 正文 | dot 1.6（Markdown 渲染） | 正文区 |
+| 侧栏名片 | 头像、YaoJiaLe、dot 1.1、四个社交图标 | 与首页 ProfileCard 同源（siteConfig） |
 | 侧栏 NOW PLAYING | NOW PLAYING（歌词/歌名动态） | SidebarLyric.tsx |
 | 侧栏日历标题 | {今年}年{今月}月，动态今天 | TodayCalendar.tsx 的 ColorDate 标题 |
 | 侧栏星期行 | 一 二 三 四 五 六 日 | TodayCalendar.tsx |
@@ -437,7 +437,7 @@
 | title | 姚嘉樂の博客 | 浏览器页签、metadata、各页 title 后缀 |
 | faviconUrl | /avatar.jpg | 浏览器页签图标 |
 | authorName | YaoJiaLe | 加载页、名片、详情侧栏、关于页、说说作者 |
-| bio | dot | 名片简介、详情侧栏简介、metadata description |
+| bio | dot 1.1 | 名片简介、详情侧栏简介、metadata description |
 | navTitle / navSuffix / navAfter | 姚嘉樂 / の / 博客 | 导航栏左侧站名（三段） |
 | avatarUrl | /avatar.jpg | 首页名片、文章/杂谈/关于头像 |
 | useGradient | false | 是否使用纯色流动渐变代替背景图 |
@@ -452,8 +452,8 @@
 | social.email | 3235015692@qq.com | 邮箱图标悬停提示 |
 | social.qq | 3235015692 | QQ 图标悬停提示 |
 | counts.photos | 128（手写值，当前未直接使用，实际按相册自动统计） | — |
-| chatterTitle | dot | 杂谈列表大标题 |
-| chatterDescription | dot | 杂谈列表副标题 |
+| chatterTitle | dot 8.1 | 杂谈列表大标题 |
+| chatterDescription | dot 8.2 | 杂谈列表副标题 |
 | danmakuList | 12 条弹幕文字（见 12.2） | 全站弹幕 |
 | buildDate | 2026-03-23T00:00:00 | 底部数据面板“系统已稳定运行”的起点 |
 | footerBadges | Next.js 15 / React 19 / Tailwind 4 | 底部技术徽章文字与图标 |
@@ -464,20 +464,40 @@
 ================================================================
 第十四部分：内容源文件清单（Markdown 内容）
 ================================================================
+14.0 dot 编号对照（2026-12-21 起，编号加在 dot 后；同一项目各页同号）
+页面序号按导航/代码顺序：1 首页、2 项目、3 归档、4 照片墙、5 音乐、6 灵境、7 说说、8 杂谈、9 关于。
+| 编号 | 形态 | 指向/位置 |
+| 1.1 | dot 1.1 | siteConfig.bio：首页名片简介、文章/杂谈侧栏简介、metadata description |
+| 1.2 | dot 1.2 | posts/2222.md 的 title（Python 的定义） |
+| 1.3 | dot 1.3 | posts/first.md 的 title（影之诗FLAME 动画介绍） |
+| 1.4 | dot 1.4 | posts/long-test-article.md 的 title（宝可梦地平线） |
+| 1.5 | dot 1.5 | chatters/2026-03-25-originium-research.md 的 title |
+| 1.6 | dot 1.6 | chatters/2026-03-25-originium-research.md 正文（首页轮播摘要、杂谈卡片/详情正文） |
+| 2.1 | dot 2.1 | 项目页页头标题（ProjectsBoard h1） |
+| 2.2 | dot 2.2 | 项目页页头描述（ProjectsBoard p） |
+| 2.3 | dot 2.3 | data/projects.ts 项目 name |
+| 2.4 | dot 2.4 | data/projects.ts 项目 description |
+| 7.1 | dot 7.1 | moments/moment-1777128883968.md 正文 |
+| 7.2 | dot 7.2 | moments/moment-1777171461214.md 正文 |
+| 7.3 | dot 7.3 | moments/moment-1777182725435.md 正文 |
+| 8.1 | dot 8.1 | siteConfig.chatterTitle（杂谈列表大标题） |
+| 8.2 | dot 8.2 | siteConfig.chatterDescription（杂谈列表副标题） |
+（照片墙页 / 关于页 / 音乐页 / 归档 / 灵境 已无 dot 占位；照片墙相册标题为「书架」「梦中」，页题「书镜」）
+----------------------------------------------------------------
 14.1 文章 posts/*.md
 位置：posts/2222.md、posts/first.md、posts/long-test-article.md
-frontmatter 字段：title（dot）、date（2026-05-27 07:00:xx）、description、cover、tags、mood。
-- 2222.md：title "dot"，cover 69c1e38b346cb，tags d1/d5；正文小标题“Python 的定义”，介绍 Python 语言的定义、历史与用途。
-- first.md：title "dot"，cover 69c1e38b346cb，tags d1/d2/d5；正文小标题“影之诗FLAME 动画介绍”，介绍川口敬一郎执导、ZEXCS 制作的系列第二季电视动画（天龙光翔、天青学园、七影篇/方舟篇、全50集、2024首播）。
-- long-test-article.md：title "dot"，date 2026-05-27 07:00:00，tags d1/d2/d3，cover 69c1e38b4c370；正文仅“## 宝可梦地平线”与一段简介（300 字内）；TOC 自动只生成“宝可梦地平线”这一条。旧第一章/收益/测试用文章已删，正文无超链接（唯一 http 是 cover 图片 URL）。
+frontmatter 字段：title（dot 1.2 / 1.3 / 1.4）、date（2026-05-27 07:00:xx）、description、cover、tags、mood。
+- 2222.md：title "dot 1.2"，cover 69c1e38b346cb，tags d1/d5；正文小标题“Python 的定义”，介绍 Python 语言的定义、历史与用途。
+- first.md：title "dot 1.3"，cover 69c1e38b346cb，tags d1/d2/d5；正文小标题“影之诗FLAME 动画介绍”，介绍川口敬一郎执导、ZEXCS 制作的系列第二季电视动画（天龙光翔、天青学园、七影篇/方舟篇、全50集、2024首播）。
+- long-test-article.md：title "dot 1.4"，date 2026-05-27 07:00:00，tags d1/d2/d3，cover 69c1e38b4c370；正文仅“## 宝可梦地平线”与一段简介（300 字内）；TOC 自动只生成“宝可梦地平线”这一条。旧第一章/收益/测试用文章已删，正文无超链接（唯一 http 是 cover 图片 URL）。
 同步：改任一 md 的 title/date/description/cover/tags → 首页轮播 + 归档 + 搜索 + 文章详情 + 灵境药瓶/舰船记录 + 关于页数据 全同步。
 14.2 杂谈 chatters/*.md
 位置：chatters/2026-03-25-originium-research.md
-frontmatter：title dot、date 2026-05-27 07:00:00、tags d1/d2/d3、mood 思考、cover 69c1e38b4c370、description ''；正文 dot。
+frontmatter：title dot 1.5、date 2026-05-27 07:00:00、tags d1/d2/d3、mood 思考、cover 69c1e38b4c370、description ''；正文 dot 1.6。
 同步：杂谈列表卡片、详情页、首页轮播、归档/边说边数据、灵境。
 14.3 说说 moments/*.md
 位置：moments/moment-1777128883968.md、moment-1777171461214.md、moment-1777182725435.md
-frontmatter：id、date 2026-05-27 07:00:00、location 湖北省武汉市、images 数组（第一个 10 张，第二个 0 张，第三个 3 张）；正文 dot。
+frontmatter：id、date 2026-05-27 07:00:00、location 湖北省武汉市、images 数组（第一个 10 张，第二个 0 张，第三个 3 张）；正文依次 dot 7.1（1777128883968）、dot 7.2（1777171461214）、dot 7.3（1777182725435）。
 同步：说说页、灵境药瓶、浅葱号舰船“观测信标”记录。
 14.4 关于 app/about/about.md
 frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、description ''；正文为个人简介（原语气，分学业与成长/项目实践/校园与足迹），dot 已删除。
@@ -678,5 +698,5 @@ frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、descript
 - 音乐 cloudMusicIds / MusicProvider → 首页播放器、侧栏 NOW PLAYING、浮动播放器（music 空页不受影响）。
 
 ================================================================
-文件结束。（日志：2026年12月19日 初始版；2026年12月19日 更新：舰船组件改名 QianconghaoModel、清理旧拼音标签、2222 文章改为「Python 的定义」、first 文章改为影之诗FLAME 动画介绍；下次改完把顶部日期改成当天）
+文件结束。（日志：2026年12月19日 初始版；2026年12月19日 更新：舰船组件改名 QianconghaoModel、清理旧拼音标签、2222 文章改为「Python 的定义」、first 文章改为影之诗FLAME 动画介绍；2026年12月21日 更新：照片墙页标题改「书镜」并删副标题 dot，两相册标题改「书架」「梦中」并清空描述，首页大海报同步；MyGO《影色舞》《聿日笺秋》静态歌单与时间轴台词因无可用静态音频按约跳过；全站 dot 占位按代码顺序编号并同一项目共用序号。下次改完把顶部日期改成当天）
 ================================================================

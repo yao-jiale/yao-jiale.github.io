@@ -30,10 +30,10 @@ export default function ProjectsBoard() {
         </div>
         <div className="text-center md:text-left w-full">
           <h1 className="text-4xl font-black text-slate-900 dark:text-white mb-4 tracking-widest drop-shadow-sm uppercase">
-            dot
+            dot 2.1
           </h1>
           <p className="text-slate-600 dark:text-slate-400 font-serif">
-            dot
+            dot 2.2
           </p>
         </div>
       </div>
