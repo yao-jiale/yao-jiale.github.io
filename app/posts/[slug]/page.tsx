@@ -130,6 +130,13 @@ function getRecentPosts(currentSlug: string) {
 export default async function Post({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
   const postData = await getPostData(resolvedParams.slug);
+  const titleGradient: Record<string, any> = {
+    '2222': { backgroundImage: 'linear-gradient(90deg, #4ade80 0%, #16a34a 50%, #14532d 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' },
+    'long-test-article': { backgroundImage: 'linear-gradient(90deg, #38bdf8 0%, #22d3ee 50%, #34d399 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' },
+    'first': { backgroundImage: 'linear-gradient(180deg, #fffbeb 0%, #fbbf24 15%, #f97316 55%, #b91c1c 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 18px rgba(249,115,22,0.55))' },
+  };
+  const titleStyle = titleGradient[resolvedParams.slug];
+
   const recentPosts = getRecentPosts(resolvedParams.slug);
 
   return (
@@ -147,7 +154,10 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
               <BackButton />
 
               <header className="mb-6 md:mb-8 border-b border-slate-300/50 dark:border-slate-700 pb-5 md:pb-6 relative">
-                <h1 className="text-2xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4 tracking-tight transition-colors duration-700 pr-16 md:pr-24 leading-snug">
+                {resolvedParams.slug === 'first' && (
+                  <div className="pointer-events-none absolute -top-2 left-0 right-16 md:right-24 h-[3px]" style={{ background: 'linear-gradient(90deg, transparent, #fde68a 45%, #fffbeb 50%, #fde68a 55%, transparent)', boxShadow: '0 0 22px 8px rgba(253,230,138,0.75)' }} />
+                )}
+                <h1 className="text-2xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4 tracking-tight transition-colors duration-700 pr-16 md:pr-24 leading-snug" style={titleStyle}>
                   {postData.title}
                 </h1>
 

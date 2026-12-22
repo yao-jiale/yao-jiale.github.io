@@ -21,6 +21,12 @@ export default function LatestPostsCarousel({ posts }: { posts: any[] }) {
   if (!posts || posts.length === 0) return null;
 
   const currentPost = posts[currentIndex];
+  const carouselGradient: Record<string, any> = {
+    '2222': { backgroundImage: 'linear-gradient(90deg, #4ade80 0%, #16a34a 50%, #14532d 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' },
+    'long-test-article': { backgroundImage: 'linear-gradient(90deg, #38bdf8 0%, #22d3ee 50%, #34d399 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' },
+    'first': { backgroundImage: 'linear-gradient(180deg, #fffbeb 0%, #fbbf24 15%, #f97316 55%, #b91c1c 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 14px rgba(249,115,22,0.6))' },
+  };
+  const titleStyle = carouselGradient[currentPost.slug];
 
   return (
     <div className="md:col-span-4 rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl overflow-hidden relative group min-h-[420px] h-full flex flex-col">
@@ -53,7 +59,7 @@ export default function LatestPostsCarousel({ posts }: { posts: any[] }) {
             </span>
           )}
         </div>
-        <h2 className="text-2xl font-bold text-white mb-2 group-hover:-translate-y-1 transition-transform drop-shadow-md">{currentPost.title}</h2>
+        <h2 className="text-2xl font-bold text-white mb-2 group-hover:-translate-y-1 transition-transform drop-shadow-md" style={titleStyle}>{currentPost.title}</h2>
         <p className="text-sm text-gray-300 line-clamp-3 drop-shadow-sm mb-6">{currentPost.description}</p>
       </div>
 
