@@ -5,6 +5,7 @@ import Navbar from '../../components/Navbar';
 import PageTransition from '../../components/PageTransition';
 import { siteConfig } from '../../siteConfig';
 import TimelineClient from '../../components/TimelineClient';
+import { makeSummary } from '../../lib/postSummary';
 // 🌟 1. 引入 ToastProvider 喵！
 import { ToastProvider } from '../../components/ToastProvider';
 
@@ -26,7 +27,7 @@ export default function Timeline() {
         const fullPath = path.join(postsDirectory, fileName);
 
         const fileContents = fs.readFileSync(fullPath, 'utf8');
-        const { data } = matter(fileContents);
+        const { data, content } = matter(fileContents);
 
         const postTags = data.tags && Array.isArray(data.tags) ? data.tags : ['未分类'];
 
@@ -38,7 +39,7 @@ export default function Timeline() {
           slug,
           title: data.title || '无标题',
           date: data.date || '1970-01-01',
-          description: data.description || '',
+          description: makeSummary(content, data.description || ''),
           tags: postTags,
           cover: data.cover || siteConfig.defaultPostCover,
         });

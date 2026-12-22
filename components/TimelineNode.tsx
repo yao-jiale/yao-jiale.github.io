@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import ColorDate from './ColorDate';
+import { getTitleStyle } from '../lib/titleGradients';
 
 function formatDateCN(dateString: string) {
   if (!dateString) return '';
@@ -57,7 +58,7 @@ export default function TimelineNode({ post, index }: { post: any, index: number
               </div>
             </div>
 
-            <h3 className="font-bold text-lg text-slate-800 dark:text-white mb-3 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-2 leading-tight">
+            <h3 className="font-bold text-lg text-slate-800 dark:text-white mb-3 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-2 leading-tight" style={getTitleStyle(post.slug)}>
               {post.title}
             </h3>
 

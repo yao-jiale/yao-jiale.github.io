@@ -16,6 +16,7 @@ import ClientTOC from '../../../components/ClientTOC';
 import BackButton from '../../../components/BackButton';
 import SidebarLyric from '../../../components/SidebarLyric';
 import ColorDate from '../../../components/ColorDate';
+import { getTitleStyle } from '../../../lib/titleGradients';
 
 function formatDateCN(dateString: string) {
   if (!dateString) return '';
@@ -130,12 +131,7 @@ function getRecentPosts(currentSlug: string) {
 export default async function Post({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
   const postData = await getPostData(resolvedParams.slug);
-  const titleGradient: Record<string, any> = {
-    '2222': { backgroundImage: 'linear-gradient(90deg, #4ade80 0%, #16a34a 50%, #14532d 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' },
-    'long-test-article': { backgroundImage: 'linear-gradient(90deg, #38bdf8 0%, #22d3ee 50%, #34d399 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' },
-    'first': { backgroundImage: 'linear-gradient(180deg, #fffbeb 0%, #fbbf24 15%, #f97316 55%, #b91c1c 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 18px rgba(249,115,22,0.55))' },
-  };
-  const titleStyle = titleGradient[resolvedParams.slug];
+  const titleStyle = getTitleStyle(resolvedParams.slug);
 
   const recentPosts = getRecentPosts(resolvedParams.slug);
 
@@ -313,7 +309,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
               <div className="space-y-4">
                 {recentPosts.map(p => (
                   <Link key={p.slug} href={`/posts/${p.slug}`} className="group block">
-                    <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">{p.title}</h4>
+                    <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1" style={getTitleStyle(p.slug)}>{p.title}</h4>
                     <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1 font-bold uppercase"><ColorDate date={p.date} /></p>
                   </Link>
                 ))}

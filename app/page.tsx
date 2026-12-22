@@ -18,6 +18,7 @@ import { ToastProvider } from '../components/ToastProvider';
 
 import LatestPostsCarousel from '../components/LatestPostsCarousel';
 import LatestChatterCarousel from '../components/LatestChatterCarousel';
+import { makeSummary } from '../lib/postSummary';
 import DanmakuBackground from '../components/DanmakuBackground';
 
 function formatUpdateTime(dateString: string) {
@@ -48,7 +49,7 @@ export default function Home() {
           slug: fileName.replace(/\.md$/, ''),
           ...data,
           title: data.title || '',
-          description: data.description || '',
+          description: makeSummary(content, data.description || ''),
           content: content || '',
           date: rawDate,
           formattedDate: formatUpdateTime(rawDate)

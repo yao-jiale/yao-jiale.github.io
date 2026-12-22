@@ -4,6 +4,7 @@ import { useState, useRef, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import ColorDate from './ColorDate';
+import { getTitleStyle } from '../lib/titleGradients';
 
 interface Post {
   slug: string;
@@ -125,7 +126,7 @@ export default function SearchBar({ posts = [] }: { posts: Post[] }) {
                     className="px-6 py-5 hover:bg-indigo-50/80 dark:hover:bg-indigo-500/10 transition-colors group border-b border-slate-100/50 dark:border-slate-800/50 last:border-0 flex flex-col gap-2"
                   >
                     <div className="flex items-start justify-between gap-4">
-                      <h4 className="text-lg font-bold text-slate-800 dark:text-slate-200 transition-colors line-clamp-1">
+                      <h4 className="text-lg font-bold text-slate-800 dark:text-slate-200 transition-colors line-clamp-1" style={getTitleStyle(post.slug)}>
                         <Highlight text={post.title} query={searchQuery} />
                       </h4>
                       {post.date && (
