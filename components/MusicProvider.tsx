@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useRef, useEffect, ReactNode } from 'react';
 import { siteConfig } from '../siteConfig';
+import { staticSongs } from '../data/musics';
 
 // 【增强版 LRC 歌词解析】
 function parseLrc(lrcText: string) {
@@ -81,9 +82,9 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
-    // 静态站点（GitHub Pages 构建）没有 /api/music，跳过在线歌单拉取，避免无效请求
+    // 静态站点（GitHub Pages 构建）没有 /api/music，直接载入本地歌单与内置时间轴歌词
     if (process.env.NEXT_PUBLIC_STATIC_EXPORT === '1') {
-      setCurrentLyric('静态站点：在线音乐已关闭');
+      setPlaylist(staticSongs);
       setIsLoading(false);
       return;
     }
@@ -107,16 +108,16 @@ export function MusicProvider({ children }: { children: ReactNode }) {
 
         if (isMounted) {
           if (mergedPlaylist.length > 0) setPlaylist(mergedPlaylist);
-          else setCurrentLyric("云端链路受阻");
+          else { setPlaylist(staticSongs); setCurrentLyric('本地歌单已就绪'); }
           setIsLoading(false);
         }
       } catch (error) {
-        if (isMounted) { setCurrentLyric("网络初始化失败"); setIsLoading(false); }
+        if (isMounted) { setPlaylist(staticSongs); setCurrentLyric('本地歌单已就绪'); setIsLoading(false); }
       }
     };
 
     if (siteConfig.cloudMusicIds?.length > 0) fetchMusicData();
-    else setIsLoading(false);
+    else { setPlaylist(staticSongs); setIsLoading(false); }
 
     return () => { isMounted = false; };
   }, []);

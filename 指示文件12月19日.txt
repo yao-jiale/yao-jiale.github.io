@@ -1,7 +1,7 @@
 ================================================================
 姚嘉樂の博客 · 前端静态页说明书（指示文件）
 ================================================================
-文件日期：2026年12月21日（每次改完请把这里改成新的日期，作为日志）
+文件日期：2026年12月22日（每次改完请把这里改成新的日期，作为日志）
 站点目录：D:\简单桌面\XinghuisamaBlogs-main\XHBlogs
 线上地址：https://yao-jiale.github.io
 仓库：https://github.com/yao-jiale/yao-jiale.github.io.git（main 分支）
@@ -58,13 +58,13 @@
 组件：components/CloudPlayer.tsx、components/LyricBar.tsx、components/MusicProvider.tsx
 | 标签 | Cloud Music | CloudPlayer.tsx 内 span |
 | 无歌占位 | No Music Available | CloudPlayer.tsx 顶部判断（云端无歌单时显示） |
-| 歌曲名/歌手/歌词 | 动态来自 MusicProvider（歌单接口 /api/music；静态站通常显示占位） | currentSong.title / artist / currentLyric |
+| 歌曲名/歌手/歌词 | 动态来自 MusicProvider（静态站读 data/musics.ts 本地歌单；本地运行无 API 时自动回退本地歌单） | currentSong.title / artist / currentLyric |
 | 控制按钮 | 上一曲 / 播放暂停 / 下一曲（纯图标） | CloudPlayer.tsx 三个 button |
 | 歌词条文字 | 逐字打出的歌词（无歌词时为空） | LyricBar.tsx displayedLyric |
 | 整卡点击 | 跳转 /music | CloudPlayer.tsx 外层 onClick |
 超链接：播放器整卡 → /music。
 图片：歌曲封面 currentSong.cover（默认兜底用 https://bu.dusays.com/2026/03/24/69c24230a5ff8.jpg，见图片总表）。
-同步：无歌单时首页显示 No Music Available；音乐页本体是空白页（见第七部分）。
+同步：歌单为空时首页显示 No Music Available；音乐页本体已补成音乐馆（见第七部分）；本地音源在 public/music/ 下，改文件名需同步改 data/musics.ts 的 src。
 ----------------------------------------------------------------
 2.4 最新文章轮播（LatestPostsCarousel）
 组件：components/LatestPostsCarousel.tsx
@@ -194,11 +194,14 @@
 第七部分：音乐页（/music）
 ================================================================
 页面文件：app/music/page.tsx；组件：app/music/MusicClient.tsx
-当前状态：整页只有 Navbar + PageTransition + 空白容器，无歌曲列表、无唱片、无“唤醒音频引擎中”“请检查播放列表或网络连接”等文字。
-| 保留文字 | 无（空页面） | MusicClient.tsx |
-超链接：无。
-图片：无。
-备注：首页 CloudPlayer、文章/杂谈侧栏 SidebarLyric、全站浮动播放器 FloaterPlayer 仍会显示歌曲信息；若歌单为空则显示 No Music Available 或不显示。歌单来自 siteConfig.cloudMusicIds（["1809646618","3361076230","1859390262"]）与 /api/music（静态站会跳过并显示占位）。2026-12-21 新增《影色舞》《聿日笺秋》静态歌单 + 时间轴台词的需求：两首均为版权曲，网上无可用静态音频直链且本机无音频文件，按用户要求（纯静态无法实现则跳过）未加入；MusicProvider 的 parseLrc/handleTimeUpdate 时间轴歌词机制已存在，未来放入本地音频即可用。
+当前状态：完整音乐馆。左侧旋转封面、歌名/歌手、进度条、上/播/下、播放模式（列表循环/单曲循环/随机）、静音与音量；右侧歌单列表（点击 playSong 切歌，当前曲高亮 PLAYING）、大字当前台词与完整时间轴歌词列表（按 currentTime 计算 activeIndex 高亮当前句）。
+| 页头 | 音乐馆 / LOCAL ARCHIVE / 时间轴台词 | MusicClient.tsx <h1> <p> |
+| 歌单标题 | PLAYLIST / N TRACKS | MusicClient.tsx |
+| 歌词区标题 | LYRICS / 时间轴台词 | MusicClient.tsx |
+| 加载/无歌 | CONNECTING... / No Music Available / ♪ 纯享音乐 ♪ | MusicClient.tsx 条件分支 |
+超链接：无（歌单条目为播放按钮，非跳转）。
+图片：两首曲目共用站点默认音乐封面 https://bu.dusays.com/2026/03/24/69c24230a5ff8.jpg（来自 data/musics.ts 的 cover）。
+备注：音源为 public/music/mygo-silhouette-dance.mp3（影色舞，8.0MB）与 public/music/mygo-yurijianqiu.mp3（聿日箋秋，9.1MB）；歌单与内置时间轴歌词在 data/musics.ts（影色舞 38 行中文版词、聿日箋秋 44 行中文翻译词，均为 {time,text}，时间升序）。components/MusicProvider.tsx 在静态导出时直接载入 staticSongs，不再显示「在线音乐已关闭」；在线 /api/music 失败或 cloudMusicIds 为空时也回退本地歌单并提示「本地歌单已就绪」。parseLrc/handleTimeUpdate 时间轴机制保留，按播放时间显示台词（仅需日文/中文其中一种，当前为中文）。首页 CloudPlayer、文章/杂谈侧栏 SidebarLyric、全站浮动播放器 FloatingPlayer 与音乐馆共用同一 Context。
 
 ================================================================
 第八部分：灵境页（/tree）
@@ -446,7 +449,7 @@
 | bgGroups / activeBgGroup | 默认组 3 张 / default | 背景轮播分组 |
 | defaultPostCover | 69c1e38b346cb.jpg | Markdown 未写 cover 时的文章默认封面 |
 | photoWallImage | 69c1e38b4c370.jpg | 旧版首页照片墙预览图（当前首页用 albums[0].cover） |
-| cloudMusicIds | ["1809646618","3361076230","1859390262"] | 首页/侧栏播放器拉取歌单（静态站多为占位） |
+| cloudMusicIds | ["1809646618","3361076230","1859390262"] | 在线模式拉 /api/music 用；静态导出与失败时回退 data/musics.ts 本地歌单 |
 | social.github | https://github.com/yao-jiale | GitHub 图标 href + 悬停提示 |
 | social.google | ""（空） | Google 图标（不可点，无提示） |
 | social.email | 3235015692@qq.com | 邮箱图标悬停提示 |
@@ -657,7 +660,7 @@ frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、descript
 11. 加载页：SplashScreen 首次进入显示 2200ms，用 sessionStorage('hasSeenSplash') 标记本次会话；退场后给 html 加 splash-seen 显示正文；头像用 /avatar-placeholder.svg。
 12. 页面过渡：PageTransition 是 framer-motion 的 y 20→0、opacity 0→1 弹性动画（0.8s），包裹各页主容器。
 13. 手机导航：Navbar 用 framer-motion 拖拽把手 + 可拖动旋转的圆盘；8 个导航项均匀按 360/8 角度摆布；拖动转盘用角度差累加 rawRotation；关闭时点 ✕；灵境只在 PC 导航显示。
-14. 音乐：MusicProvider 从 /api/music?ids=cloudMusicIds 取歌单（静态站跳过/api，直接显示占位/关闭）；CloudPlayer 首页播器（旋转封面、进度条、上/播/下）；LyricBar 首页歌词打字机；SidebarLyric 详情侧栏 NOW PLAYING；FloatingPlayer 其它页面右下浮动播器（首页隐藏）；music 页面本体只有空页与过渡。
+14. 音乐：静态导出时 MusicProvider 直接载入 data/musics.ts（staticSongs，含 time/text 时间轴歌词）与 public/music/ 本地 mp3；在线模式从 /api/music?ids=cloudMusicIds 取歌单，失败或空则回退本地歌单。CloudPlayer 首页播器（旋转封面、进度条、上/播/下）；LyricBar 首页歌词打字机；SidebarLyric 详情侧栏 NOW PLAYING；FloatingPlayer 其它页面右下浮动播器（首页隐藏）；music 页为完整音乐馆（播放器/歌单/大字当前台词/全文时间轴歌词高亮、播放模式/音量）；handleTimeUpdate 按 currentTime 反查当前句。
 15. 社交按钮：ProfileCard/ClientSocials 的 SocialBtn 渲染 GitHub/Google/Email/QQ 四个图标，div 上 title={tip} 悬停显示账号；只有 GitHub 包在 <a href> 里可点，Google 无 url 不渲染链接，Email/QQ 只悬停不复制剪贴板。
 16. Toast 提示：ToastProvider.tsx 提供 showToast/useToast，首页包裹；旧版剪贴板复制已消失。
 17. 每日选刊：DailyBriefing 读取 data/briefingConfig.json、dailyBriefing*.json；display.enabled=false 时不显示；有数据时轮播多期、展开目录、收藏/已读、关注方向存 localStorage、点击条目弹出阅读窗并可“查看原文”。
@@ -672,7 +675,7 @@ frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、descript
 26. 浅葱号舰船：QianconghaoModel 用 @react-three/fiber Canvas 加载 /spaceship.bin 点云粒子与 THREE 着色器生成 3D 舰船（金色 #eab308）；四个分类按钮切换左侧层叠数据卡片（情报卷宗/终端通讯/观测信标/访客申请），卡片图/文字来自 posts/chatters/moments 的封面与标题；月份切换底部；含 DATA SUMMARY 计数与全图鉴 Modal。
 27. 工具箱：GlobalToolbox 左下悬浮钮开关面板，TOOL_REGISTRY 数组注册工具；当前仅计算器 CalculatorTool（C/括号/四则运算/=/小数点，eval 安全过滤）；加新工具方往数组加 {id,name,icon,component}。
 28. 装饰粒子：ClickEffect 监听鼠标点击迸发粒子；BackgroundEffects 生成背景光点/萤火特效；layout 仅在桌面端（hidden md:block）挂载以减少手机负担。
-29. 删除项：评论区（Gitalk）已完全移除（Comments/MomentComments/LabComments 文件删除 + 各页引用删除 + siteConfig.gitalkConfig 删）；友链页与导航链接已删；备案链与右下角猫已删；旧版“我的主页”文字改为图标；音乐页删了唱片与中文提示。
+29. 删除项：评论区（Gitalk）已完全移除（Comments/MomentComments/LabComments 文件删除 + 各页引用删除 + siteConfig.gitalkConfig 删）；友链页与导航链接已删；备案链与右下角猫已删；旧版“我的主页”文字改为图标；音乐页删了唱片与中文提示（2026-12-22 已重新补成完整音乐馆，见第七部分）。
 30. 视觉与字体：正文区域使用 .prose 类；全站 body 字体 font-serif；标题/徽章等用 font-black/font-bold；等宽字 font-mono 仅用于部分技术标签（日期不再用它）。Tailwind 仿制类名（如 text-slate-*/bg-white/40/backdrop-blur-md 等）由项目已有样式体系支持。
 31. 部署/上传：PowerShell 在 XHBlogs 目录执行 git add -A → git commit -m "说明" → git push origin main；push 后 GitHub Actions 自动 Deploy to GitHub Pages（约 1~2 分钟），线上 https://yao-jiale.github.io，强刷 Ctrl+F5。
 
@@ -695,8 +698,8 @@ frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、descript
 - siteConfig.chatterTitle / chatterDescription → 杂谈列表大标题与副标题。
 - ThemeProvider/ThemeToggleBlock → 全站明暗与颜色。
 - 弹幕 danmakuList → 全站背景弹幕（桌面端）。
-- 音乐 cloudMusicIds / MusicProvider → 首页播放器、侧栏 NOW PLAYING、浮动播放器（music 空页不受影响）。
+- 音乐 cloudMusicIds / MusicProvider / data/musics.ts / public/music/*.mp3 → 首页播放器、侧栏 NOW PLAYING、浮动播放器、音乐馆（全部共用一份本地歌单与时间轴台词）。
 
 ================================================================
-文件结束。（日志：2026年12月19日 初始版；2026年12月19日 更新：舰船组件改名 QianconghaoModel、清理旧拼音标签、2222 文章改为「Python 的定义」、first 文章改为影之诗FLAME 动画介绍；2026年12月21日 更新：照片墙页标题改「书镜」并删副标题 dot，两相册标题改「书架」「梦中」并清空描述，首页大海报同步；MyGO《影色舞》《聿日笺秋》静态歌单与时间轴台词因无可用静态音频按约跳过；全站 dot 占位按代码顺序编号并同一项目共用序号；2026年12月21日 二次更新：相册「书架」改「书间」，杂谈标题 dot 1.5 改「2026」、正文 dot 1.6 改「思索」，灵境权限认证满级后其余全部徽章项目（情报卷宗/终端通讯/观测信标/视觉勘测/协同协议及炼金室对应项）自动升到最高级全部解锁。下次改完把顶部日期改成当天）
+文件结束。（日志：2026年12月19日 初始版；2026年12月19日 更新：舰船组件改名 QianconghaoModel、清理旧拼音标签、2222 文章改为「Python 的定义」、first 文章改为影之诗FLAME 动画介绍；2026年12月21日 更新：照片墙页标题改「书镜」并删副标题 dot，两相册标题改「书架」「梦中」并清空描述，首页大海报同步；MyGO《影色舞》《聿日笺秋》静态歌单与时间轴台词因无可用静态音频按约跳过；全站 dot 占位按代码顺序编号并同一项目共用序号；2026年12月21日 二次更新：相册「书架」改「书间」，杂谈标题 dot 1.5 改「2026」、正文 dot 1.6 改「思索」，灵境权限认证满级后其余全部徽章项目（情报卷宗/终端通讯/观测信标/视觉勘测/协同协议及炼金室对应项）自动升到最高级全部解锁；2026年12月22日 更新：用户提供两首 MyGO mp3 并手动推送（5056d80），新增 public/music/ 两个音源、data/musics.ts 静态歌单与时间轴中文台词，MusicProvider 静态分支启用本地歌单/失败回退，app/music/MusicClient.tsx 补成完整音乐馆并调用隐藏播放器功能。下次改完把顶部日期改成当天）
 ================================================================
