@@ -74,8 +74,8 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const [currentLyric, setCurrentLyric] = useState("正在连接高可用神经云端...");
   const [isLoading, setIsLoading] = useState(true);
 
-  // 🌟 2. 新增音量和播放模式状态
-  const [volume, setVolumeState] = useState(1);
+  // 🌟 2. 新增音量和播放模式状态（初始音量 30%，避免开播过响）
+  const [volume, setVolumeState] = useState(0.3);
   const [isMuted, setIsMuted] = useState(false);
   const [playMode, setPlayMode] = useState<PlayMode>('loop');
 
@@ -159,12 +159,12 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     return () => { isMounted = false; };
   }, [currentIndex, playlist.length]); // 移除 playlist 依赖防止无限循环，只依赖长度
 
-  // 🌟 4. 同步音量到 audio 元素
+  // 🌟 4. 同步音量到 audio 元素（歌单载入/切歌时 audio 才挂载，需一并重新应用）
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current.volume = isMuted ? 0 : volume;
     }
-  }, [volume, isMuted]);
+  }, [volume, isMuted, playlist.length, currentIndex]);
 
   const togglePlay = () => {
     if (audioRef.current) {

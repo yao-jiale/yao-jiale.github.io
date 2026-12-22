@@ -1,7 +1,7 @@
 ================================================================
 姚嘉樂の博客 · 前端静态页说明书（指示文件）
 ================================================================
-文件日期：2026年12月22日（每次改完请把这里改成新的日期，作为日志）
+文件日期：2026年12月23日（每次改完请把这里改成新的日期，作为日志）
 站点目录：D:\简单桌面\XinghuisamaBlogs-main\XHBlogs
 线上地址：https://yao-jiale.github.io
 仓库：https://github.com/yao-jiale/yao-jiale.github.io.git（main 分支）
@@ -201,7 +201,7 @@
 | 加载/无歌 | CONNECTING... / No Music Available / ♪ 纯享音乐 ♪ | MusicClient.tsx 条件分支 |
 超链接：无（歌单条目为播放按钮，非跳转）。
 图片：两首曲目共用站点默认音乐封面 https://bu.dusays.com/2026/03/24/69c24230a5ff8.jpg（来自 data/musics.ts 的 cover）。
-备注：音源为 public/music/mygo-silhouette-dance.mp3（影色舞，8.0MB）与 public/music/mygo-yurijianqiu.mp3（聿日箋秋，9.1MB）；歌单与内置时间轴歌词在 data/musics.ts（影色舞 38 行中文版词、聿日箋秋 44 行中文翻译词，均为 {time,text}，时间升序）。components/MusicProvider.tsx 在静态导出时直接载入 staticSongs，不再显示「在线音乐已关闭」；在线 /api/music 失败或 cloudMusicIds 为空时也回退本地歌单并提示「本地歌单已就绪」。parseLrc/handleTimeUpdate 时间轴机制保留，按播放时间显示台词（仅需日文/中文其中一种，当前为中文）。首页 CloudPlayer、文章/杂谈侧栏 SidebarLyric、全站浮动播放器 FloatingPlayer 与音乐馆共用同一 Context。
+备注：音源为 public/music/mygo-silhouette-dance.mp3（影色舞，8.0MB）与 public/music/mygo-yurijianqiu.mp3（聿日箋秋，9.1MB）；歌单与内置时间轴歌词在 data/musics.ts（影色舞 38 行中文版词、聿日箋秋 44 行中文翻译词，均为 {time,text}，时间升序）。歌单顺序：聿日箋秋 → 影色舞；初始音量为 30%（useState(0.3)，歌单载入与切歌时同步到 audio 元素，音量条可在音乐馆调整）。components/MusicProvider.tsx 在静态导出时直接载入 staticSongs，不再显示「在线音乐已关闭」；在线 /api/music 失败或 cloudMusicIds 为空时也回退本地歌单并提示「本地歌单已就绪」。parseLrc/handleTimeUpdate 时间轴机制保留，按播放时间显示台词（仅需日文/中文其中一种，当前为中文）。首页 CloudPlayer、文章/杂谈侧栏 SidebarLyric、全站浮动播放器 FloatingPlayer 与音乐馆共用同一 Context。
 
 ================================================================
 第八部分：灵境页（/tree）
@@ -701,5 +701,5 @@ frontmatter：title 关于我、date 2026-03-31、cover 69c23dc278c78、descript
 - 音乐 cloudMusicIds / MusicProvider / data/musics.ts / public/music/*.mp3 → 首页播放器、侧栏 NOW PLAYING、浮动播放器、音乐馆（全部共用一份本地歌单与时间轴台词）。
 
 ================================================================
-文件结束。（日志：2026年12月19日 初始版；2026年12月19日 更新：舰船组件改名 QianconghaoModel、清理旧拼音标签、2222 文章改为「Python 的定义」、first 文章改为影之诗FLAME 动画介绍；2026年12月21日 更新：照片墙页标题改「书镜」并删副标题 dot，两相册标题改「书架」「梦中」并清空描述，首页大海报同步；MyGO《影色舞》《聿日笺秋》静态歌单与时间轴台词因无可用静态音频按约跳过；全站 dot 占位按代码顺序编号并同一项目共用序号；2026年12月21日 二次更新：相册「书架」改「书间」，杂谈标题 dot 1.5 改「2026」、正文 dot 1.6 改「思索」，灵境权限认证满级后其余全部徽章项目（情报卷宗/终端通讯/观测信标/视觉勘测/协同协议及炼金室对应项）自动升到最高级全部解锁；2026年12月22日 更新：用户提供两首 MyGO mp3 并手动推送（5056d80），新增 public/music/ 两个音源、data/musics.ts 静态歌单与时间轴中文台词，MusicProvider 静态分支启用本地歌单/失败回退，app/music/MusicClient.tsx 补成完整音乐馆并调用隐藏播放器功能；2026年12月23日 修复：此前两次 Actions 构建失败，线上仍停留在 3df0fdc 旧版；根因为 chatters/2026-03-25-originium-research.md 的 title: 2026 被 YAML 解析成数字，预渲染时 ChatterBoard 的 toLowerCase / AlchemyLab 的 charCodeAt 报错，改为 title: '2026' 并加 String() 安全转换，run #14 构建成功，线上首页/照片墙显示「书间」，音乐馆与两首 mp3 均可访问。下次改完把顶部日期改成当天）
+文件结束。（日志：2026年12月19日 初始版；2026年12月19日 更新：舰船组件改名 QianconghaoModel、清理旧拼音标签、2222 文章改为「Python 的定义」、first 文章改为影之诗FLAME 动画介绍；2026年12月21日 更新：照片墙页标题改「书镜」并删副标题 dot，两相册标题改「书架」「梦中」并清空描述，首页大海报同步；MyGO《影色舞》《聿日笺秋》静态歌单与时间轴台词因无可用静态音频按约跳过；全站 dot 占位按代码顺序编号并同一项目共用序号；2026年12月21日 二次更新：相册「书架」改「书间」，杂谈标题 dot 1.5 改「2026」、正文 dot 1.6 改「思索」，灵境权限认证满级后其余全部徽章项目（情报卷宗/终端通讯/观测信标/视觉勘测/协同协议及炼金室对应项）自动升到最高级全部解锁；2026年12月22日 更新：用户提供两首 MyGO mp3 并手动推送（5056d80），新增 public/music/ 两个音源、data/musics.ts 静态歌单与时间轴中文台词，MusicProvider 静态分支启用本地歌单/失败回退，app/music/MusicClient.tsx 补成完整音乐馆并调用隐藏播放器功能；2026年12月23日 修复：此前两次 Actions 构建失败，线上仍停留在 3df0fdc 旧版；根因为 chatters/2026-03-25-originium-research.md 的 title: 2026 被 YAML 解析成数字，预渲染时 ChatterBoard 的 toLowerCase / AlchemyLab 的 charCodeAt 报错，改为 title: '2026' 并加 String() 安全转换，run #14 构建成功，线上首页/照片墙显示「书间」，音乐馆与两首 mp3 均可访问。2026年12月23日 二次更新：data/musics.ts 两首曲目顺序调换为聿日箋秋 → 影色舞；MusicProvider 初始音量由 100% 改为 30%（useState(0.3)），并让音量同步 useEffect 依赖 playlist.length/currentIndex，确保歌单载入或切歌新建 audio 元素时仍按 30% 播放。下次改完把顶部日期改成当天）
 ================================================================
