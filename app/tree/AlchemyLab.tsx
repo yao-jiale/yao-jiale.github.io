@@ -373,7 +373,7 @@ export default function AlchemyLab({ posts = [], chatters = [], moments = [] }: 
 
     const shuffled = currentFlasks
       .map((item, i) => {
-        const seed = i + (item.title ? item.title.charCodeAt(0) : 0);
+        const seed = i + (item.title ? String(item.title).charCodeAt(0) : 0);
         return {
           ...item, sortKey: seededRandom(seed), fillLevel: 30 + (seededRandom(seed + 1) * 55),
           marginLeft: seededRandom(seed + 2) * 15, marginRight: seededRandom(seed + 3) * 15,

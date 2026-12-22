@@ -30,7 +30,7 @@ export default function ChatterBoard({ chatters }: { chatters: Chatter[] }) {
     const query = searchQuery.trim().toLowerCase();
 
     return chatters.filter(chatter => {
-      const matchSearch = chatter.title.toLowerCase().includes(query) ||
+      const matchSearch = String(chatter.title || '').toLowerCase().includes(query) ||
                           chatter.content.toLowerCase().includes(query);
       const matchTag = activeTag === "全部" || chatter.tags?.includes(activeTag);
       return matchSearch && matchTag;
