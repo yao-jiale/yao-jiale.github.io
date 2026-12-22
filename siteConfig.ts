@@ -5,7 +5,7 @@ export const siteConfig = {
   title: "姚嘉樂の博客",
   faviconUrl: "/avatar.jpg",
   authorName: "YaoJiaLe",
-  bio: "跨过循环往复的四季",
+  bio: "越过循环往复的四季",
 
   navTitle: "姚嘉樂",
 
@@ -44,7 +44,7 @@ export const siteConfig = {
     photos: 128, // 照片墙数量可以手动写死或动态计算
   },
   chatterTitle: "云端杂谈", // 你可以改成任何你喜欢的名字
-  chatterDescription: "代码、学术、提瓦特与泰拉大陆的碎片记录",
+  chatterDescription: "代码与泰拉大陆的碎片记录",
 
 
   // 👇 【新增】：全局背景弹幕配置

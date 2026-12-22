@@ -1,5 +1,5 @@
 ---
-title: "补番补到影之诗FLAME 了，顺手记一笔"
+title: "追番追到影之诗FLAME 了"
 date: "2026-05-27 07:00:01"
 description: "《影之诗FLAME》是由川口敬一郎执导、ZEXCS 制作的系列第二季电视动画，以天青学园为舞台，讲述天龙光翔在卡牌竞技世界中的成长故事。"
 cover: "https://bu.dusays.com/2026/03/24/69c1e38b346cb.jpg"
