@@ -13,5 +13,4 @@ Upstream: https://github.com/heiehiehi/XinghuisamaBlogs
 1. 署名：保留原作者署名、本许可说明以及指向上游仓库的链接；
 2. 非商业：不得将本项目或其衍生作品用于商业目的。
 
-素材说明：博客宠物（大肥鱼）动画素材来源与许可见
-public/pets/xhblogs-big-fish/ATTRIBUTION.txt，该文件的署名要求独立于本许可，必须一并保留。
+素材说明：原模板附带的博客宠物（大肥鱼）动画素材及其署名文件已随宠物功能一并从本仓库移除，不再分发。
